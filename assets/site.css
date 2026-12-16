@@ -12,3 +12,5 @@
 .origin{background:#fffaf2;border-block:1px solid #e8dcc8}.origin-quote{background:#651b32;color:#fff;padding:clamp(1.5rem,4vw,3rem);border-radius:12px;border-top:4px solid #c7a15a}.origin-quote blockquote{margin:0;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.65;font-family:Georgia,serif}.origin-quote p{color:#f2dcb2;font-size:.9rem;margin-top:1.5rem}.plan-price{font-size:1.8rem;font-weight:700;color:#651b32}
 
 .hero .hero-claim{color:#f2d69a;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.45;margin:1.25rem 0 1.5rem;max-width:38rem}
+
+.contact-form select{display:block;width:100%;font:inherit;padding:.8rem;border:1px solid #c9c1ba;border-radius:6px;background:#fff;color:#332b29;margin:.4rem 0 1rem}.contact-form select:disabled{opacity:.7}.detail-grid details summary{cursor:pointer;font-weight:600;color:#651b32}.detail-grid details p{margin-top:.8rem}
