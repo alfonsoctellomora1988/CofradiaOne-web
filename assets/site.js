@@ -1,6 +1,6 @@
 const menu=document.querySelector('.menu');
 const links=document.querySelector('#links');
-const mobile=window.matchMedia('(max-width: 1350px)');
+const mobile=window.matchMedia('(max-width: 1099px)');
 function closeMenu(){links.classList.remove('open');menu.setAttribute('aria-expanded','false');}
 menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 links.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
