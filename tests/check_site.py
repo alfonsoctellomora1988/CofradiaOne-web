@@ -21,7 +21,7 @@ class Page(HTMLParser):
             self.links.append(a['href'])
         if tag in ('img', 'script') and 'src' in a:
             self.assets.append(a['src'])
-        if tag == 'link' and a.get('rel') == 'stylesheet':
+        if tag == 'link' and a.get('rel') in ('stylesheet', 'icon'):
             self.assets.append(a['href'])
 
 parser = argparse.ArgumentParser()
@@ -30,6 +30,18 @@ args = parser.parse_args()
 page = Page()
 page.feed((ROOT / 'index.html').read_text(encoding='utf-8'))
 errors = []
+for code in ('404', '503'):
+    path = ROOT / (code + '.html')
+    if not path.is_file():
+        errors.append('Missing error page: ' + code)
+    else:
+        error_page = Page()
+        error_page.feed(path.read_text(encoding='utf-8'))
+        for asset in error_page.assets:
+            if not (ROOT / asset.lstrip('/')).is_file():
+                errors.append('Missing error page asset: ' + asset)
+if not (ROOT / 'robots.txt').is_file():
+    errors.append('Missing robots.txt')
 if len(page.ids) != len(set(page.ids)):
     errors.append('Duplicate HTML IDs')
 for href in page.links:
