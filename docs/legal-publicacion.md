@@ -1,0 +1,24 @@
+# Expediente legal de la web corporativa — borrador interno
+
+No publicar como aviso legal definitivo. Requiere aprobación del titular y revisión jurídica.
+
+## Datos pendientes de confirmar
+- Titular del servicio, forma jurídica, NIF, domicilio, contacto y datos registrales cuando procedan.
+- Responsable del tratamiento de solicitudes comerciales y canal de ejercicio de derechos.
+- Proveedores efectivos de alojamiento, correo, antispam y otros servicios, ubicación y transferencias cuando procedan.
+- Base jurídica, finalidades, destinatarios y plazos de conservación por tratamiento.
+
+## Aviso legal
+Identificación del titular, objeto de la web, condiciones de uso, propiedad intelectual, enlaces y canal de contacto. No atribuir titularidad a una cofradía por la experiencia personal del fundador.
+
+## Privacidad
+Separar visitas a la web, solicitudes comerciales y comunicaciones promocionales. Informar antes de recoger datos. No exigir consentimiento promocional para atender una consulta. No solicitar datos de hermanos en el formulario.
+
+## Cookies y tecnologías
+Inventariar cookies, almacenamiento local, scripts externos y solicitudes a terceros en navegador real. Determinar si procede consentimiento y configurar el mecanismo antes de activar tecnologías no necesarias. No incorporar analítica ni publicidad por defecto.
+
+## Contratación
+Coordinar con las plantillas del Panel: propuesta, alcance, precio, condiciones de servicio, soporte, migración, tratamiento de datos, devolución o supresión y finalización. Diferenciar el tratamiento comercial propio del tratamiento de datos por cuenta de cada hermandad.
+
+## Puerta de publicación
+Titular confirmado; textos aprobados; inventario técnico verificado; enlaces legales accesibles; formulario y API certificados; noindex retirado únicamente con autorización. No mostrar directorio público, contadores ni clientes sin autorización.
