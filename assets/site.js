@@ -7,3 +7,6 @@ links.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();menu.focus();}});
 document.addEventListener('click',e=>{if(!e.target.closest('.nav'))closeMenu();});
 mobile.addEventListener('change',closeMenu);
+
+// La maqueta no debe transmitir información, ni siquiera mediante envío implícito.
+document.querySelector('#demo-form')?.addEventListener('submit',e=>e.preventDefault());
