@@ -29,7 +29,7 @@ parser.add_argument('--release', action='store_true')
 args = parser.parse_args()
 errors = []
 pages = {}
-for name in ('index.html','solucion.html','funcionalidades.html','planes.html','recursos.html','contacto.html','legal.html'):
+for name in ('index.html','solucion.html','funcionalidades.html','planes.html','recursos.html','contacto.html','legal.html','nosotros.html'):
     path = ROOT / name
     if not path.is_file():
         errors.append('Missing page: ' + name)
