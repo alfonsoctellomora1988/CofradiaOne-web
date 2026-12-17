@@ -129,3 +129,13 @@ body:has(.hero)>header .nav{min-height:94px;padding-block:8px}
 .hero .actions{width:84%;justify-content:flex-start;gap:24px}
 .hero .actions .btn{min-height:58px;font-size:clamp(17px,1.4vw,23px);padding:12px 30px;border-radius:14px}
 }
+
+/* Tipografía editorial ligera, sin modificar la geometría del banner. */
+.hero .eyebrow{font-family:"Bodoni 72","Didot","Baskerville",Georgia,serif;font-weight:400;letter-spacing:.28em}
+.hero h1{font-family:"Bodoni 72","Didot","Baskerville",Georgia,serif;font-weight:400;letter-spacing:-.015em;text-shadow:0 1px 5px #21030b55}
+.hero h1 em{font-weight:400;font-style:italic}
+.hero .hero-copy .hero-claim{font-family:"Bodoni 72","Didot","Baskerville",Georgia,serif;font-weight:400;font-style:italic}
+.hero .hero-claim strong{font-weight:400}
+.hero-intro p{font-weight:400}
+.hero .actions .btn{font-weight:600}
+@media(max-width:650px){.hero .eyebrow{letter-spacing:.14em}}
