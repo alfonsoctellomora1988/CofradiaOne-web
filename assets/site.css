@@ -200,3 +200,9 @@ footer{background:#350610}
 footer .footer-grid h3,footer .footer-claim{color:#ebb753}
 @media(max-width:900px){main .detail-grid{gap:16px}.features{padding-block:32px}}
 @media(max-width:650px){main .detail-grid article{padding:20px}.features{gap:16px}.features article{padding:8px 0}.features .feature-icon{width:48px;height:48px}.features h3{font-size:15px}main > :not(.hero) h2{font-size:clamp(28px,7vw,36px)}}
+
+body:has(.inner-page)>header{position:relative;background:#350610;border:0;box-shadow:none}
+body:has(.inner-page)>header .nav{min-height:94px;padding-block:8px}
+.inner-page .page-heading{background:linear-gradient(180deg,#350610,#531020);color:#fffaf4;padding:36px 0;text-align:center}
+.inner-page .page-heading h1{font:400 clamp(36px,4vw,60px)/1.15 "Bodoni 72",Didot,Baskerville,Georgia,serif;margin:0;color:#fffaf4}
+@media(max-width:1099px){header #links.open{background:#350610}body:has(.inner-page)>header .nav{min-height:76px}}
