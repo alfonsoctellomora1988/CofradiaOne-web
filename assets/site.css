@@ -66,3 +66,12 @@ header .brand{color:#fff}header #links .btn{background:linear-gradient(120deg,#f
 .hero .actions .btn{font-size:clamp(16px,1.5vw,22px);min-height:64px;padding:16px 36px;border-radius:14px}
 @media(max-width:1099px){header #links{background:#360610;color:white}.hero-copy{width:90%}}
 @media(max-width:650px){header .brand img{width:min(220px,58vw)}.hero{min-height:0;background-image:linear-gradient(90deg,#310610e8,#310610b0),url(hero-editorial.jpg),url(hero.jpg)}.hero-copy{width:100%}.hero h1{font-size:clamp(34px,8.5vw,48px)}.hero .eyebrow{font-size:11px;gap:8px}.hero-intro{gap:12px;margin:24px 0}.hero-intro svg{width:36px}.hero-intro p{padding-left:12px;font-size:17px}.hero .hero-claim{font-size:25px}.hero .actions{gap:12px}.hero .actions .btn{min-height:52px;padding:12px 20px}}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 12% 100%,#80142c 0%,transparent 42%),linear-gradient(115deg,#4d0717,#28040b 72%);min-height:0;padding:clamp(48px,5vw,82px) 0}
+.hero::before{content:"";position:absolute;inset:0 0 0 56%;z-index:-1;background:linear-gradient(90deg,#350610 0%,#35061000 42%),url(hero-editorial.jpg) right center/auto 100% no-repeat}
+.hero-copy{width:72%;max-width:1000px}
+.hero h1{font-size:clamp(38px,5vw,78px)}
+.hero .hero-copy .hero-claim{font-size:clamp(25px,2.8vw,42px);line-height:1.2}
+.hero .hero-intro{margin:24px 0}.hero .hero-ornament{margin:20px 0 12px}.hero .hero-claim{margin-bottom:26px}
+@media(max-width:900px){.hero-copy{width:85%}.hero::before{left:50%;opacity:.55}}
+@media(max-width:650px){.hero-copy{width:100%}.hero::before{left:35%;opacity:.25}.hero h1{font-size:clamp(34px,8vw,48px)}.hero .hero-copy .hero-claim{font-size:25px}}
