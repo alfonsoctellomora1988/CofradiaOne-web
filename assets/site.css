@@ -140,3 +140,9 @@ body:has(.hero)>header .nav{min-height:94px;padding-block:8px}
 .hero .actions .btn{font-weight:600}
 @media(max-width:650px){.hero .eyebrow{letter-spacing:.14em}}
 
+
+/* Ajustes finos solicitados: conservar familias y tamaños del titular. */
+.hero h1{letter-spacing:.015em}
+.hero h1 em{letter-spacing:-.015em}
+.hero-intro p{font-size:clamp(16px,1.3vw,21px)}
+@media(max-width:650px){.hero-intro p{font-size:16px}}
