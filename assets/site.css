@@ -250,3 +250,7 @@ header #links a[aria-current="page"]:not(.btn){color:#ebb753}
 .solution-page .solution-trust .detail-grid h3{font-weight:500;font-size:19px;margin:0 0 10px}
 .solution-page .solution-trust .trust-note{max-width:950px;margin:32px auto 0;padding-top:18px;border-top:1px solid #e8dfd5;color:#756970;font-size:13px;line-height:1.6}
 @media(max-width:650px){.solution-page .solution-trust{padding-block:36px}.solution-page .solution-trust .detail-grid{gap:26px}}
+
+/* Iconografía comercial: retícula 24, trazo 1.5, terminales redondeados, sin relleno. */
+.feature-icon svg,.trust-icon svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.solution-page .trust-icon{width:40px;height:40px}
