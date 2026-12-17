@@ -27,9 +27,16 @@ class Page(HTMLParser):
 parser = argparse.ArgumentParser()
 parser.add_argument('--release', action='store_true')
 args = parser.parse_args()
-page = Page()
-page.feed((ROOT / 'index.html').read_text(encoding='utf-8'))
 errors = []
+pages = {}
+for name in ('index.html','solucion.html','funcionalidades.html','planes.html','recursos.html','contacto.html','legal.html'):
+    path = ROOT / name
+    if not path.is_file():
+        errors.append('Missing page: ' + name)
+        continue
+    page = Page()
+    page.feed(path.read_text(encoding='utf-8'))
+    pages[name] = page
 for code in ('404', '503'):
     path = ROOT / (code + '.html')
     if not path.is_file():
@@ -42,15 +49,23 @@ for code in ('404', '503'):
                 errors.append('Missing error page asset: ' + asset)
 if not (ROOT / 'robots.txt').is_file():
     errors.append('Missing robots.txt')
-if len(page.ids) != len(set(page.ids)):
-    errors.append('Duplicate HTML IDs')
-for href in page.links:
-    u = urlsplit(href)
-    if not u.scheme and not u.netloc and not u.path and u.fragment not in page.ids:
-        errors.append('Missing anchor: ' + href)
-for asset in set(page.assets + ['assets/hero.jpg']):
+for name, page in pages.items():
+    if len(page.ids) != len(set(page.ids)):
+        errors.append('Duplicate HTML IDs: ' + name)
+    for href in page.links:
+        u = urlsplit(href)
+        if u.scheme or u.netloc:
+            continue
+        target = u.path.lstrip('/') or name
+        if target not in pages:
+            errors.append('Missing page: ' + href)
+        elif u.fragment and u.fragment not in pages[target].ids:
+            errors.append('Missing anchor: ' + href)
+assets = {asset for page in pages.values() for asset in page.assets}
+assets.add('assets/hero-editorial.webp')
+for asset in assets:
     if not (ROOT / asset).is_file():
-        if not args.release and asset in ('assets/logo.png', 'assets/hero.jpg'):
+        if not args.release and asset in ('assets/logo.png', 'assets/hero-editorial.webp'):
             print('PENDING:', asset)
         else:
             errors.append('Missing asset: ' + asset)
