@@ -254,3 +254,5 @@ header #links a[aria-current="page"]:not(.btn){color:#ebb753}
 /* Iconografía comercial: retícula 24, trazo 1.5, terminales redondeados, sin relleno. */
 .feature-icon svg,.trust-icon svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .solution-page .trust-icon{width:40px;height:40px}
+
+header #links a[aria-current="page"]:not(.btn){color:#ebb753;font-weight:700}
