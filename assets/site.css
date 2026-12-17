@@ -272,4 +272,16 @@ main .btn.gold{background:linear-gradient(115deg,#ffe19a 0%,#ebb753 48%,#d59b38 
 main > .contact:last-child:not(#contacto){background:var(--corporate-wine);color:#fffaf4;border:0;padding:0}
 main > .contact:last-child:not(#contacto) > .wrap.section{background:transparent;border-radius:0;padding-block:42px}
 main > .contact:last-child:not(#contacto) h2{color:#fffaf4;margin-bottom:20px}
-body:has(main > .contact:last-child:not(#contacto)) > footer{border-top:1px solid #ebb75366}
+
+
+.solution-page > .contact{background:var(--corporate-wine);color:#fffaf4}
+.solution-page > .contact h2{color:#fffaf4;margin-bottom:20px}
+.solution-page > .contact .section{padding-block:42px}
+.support-band{background:#faf7f3}
+.support-band .section{padding-block:34px}
+.support-band h2{margin-bottom:24px}
+.support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.support-grid svg{width:36px;height:36px;color:#98702c;margin-bottom:8px}
+.support-grid h3{color:#531020;font-weight:500;margin:0 0 6px}
+.support-grid p{color:#62545a;margin:0;font-size:15px}
+@media(max-width:650px){.support-grid{grid-template-columns:1fr;gap:22px}}
