@@ -216,3 +216,26 @@ body:has(.inner-page)>header{position:sticky;top:0;background:#350610}
 .inner-page .page-subtitle{color:#fffaf4;font-size:18px;margin:12px 0 0;max-width:36em}
 header #links a[aria-current="page"]:not(.btn){color:#ebb753}
 @media(max-width:650px){.inner-page .page-heading{padding:28px 0 32px;background-position:center,right center,right center}.inner-page .page-subtitle{font-size:16px}}
+
+.solution-page .solution-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,76px);align-items:center;padding-block:52px}
+.solution-page #solucion .split{padding-block:52px}
+.solution-page .solution-list article{display:flex;gap:20px;border-bottom:1px solid #e6d9cd;padding:16px 0}
+.solution-page .solution-list article:last-child{border-bottom:0}
+.solution-page .solution-list article>span{font:400 30px Georgia,serif;color:#98702c}
+.solution-page .solution-list h3{color:#531020;font-weight:600;margin:0 0 6px}
+.solution-page .solution-list p{margin:0;color:#62545a}
+.solution-page .solution-link{color:#781027;border-bottom:1px solid #ebb753;padding-bottom:4px;font-weight:600}
+.solution-page .solution-mobile{background:#faf7f3}
+.solution-page .solution-device{width:min(240px,100%);margin:auto;text-align:center}
+.solution-page .device-screen{border:7px solid #292326;border-radius:26px;background:#fff;overflow:hidden;padding-bottom:22px;box-shadow:0 16px 32px #35061022;text-align:left}
+.solution-page .device-header{background:#531020;color:white;padding:22px 14px;font-weight:600}
+.solution-page .device-screen>p{padding:16px 14px 0;color:#531020;font-weight:600}
+.solution-page .device-screen>div:not(.device-header){padding:12px 14px;border-top:1px solid #eee4dc;font-size:14px}
+.solution-page .device-screen span{float:right;color:#98702c}
+.solution-page .solution-device small{display:block;margin-top:12px;color:#62545a}
+.solution-page .solution-identity{background:#531020;color:#fffaf4}
+.solution-page .solution-identity h2{color:#fffaf4}
+.solution-page .solution-identity .eyebrow,.solution-page .solution-identity .checks li:before{color:#ebb753}
+.solution-page .solution-trust{text-align:left;padding-block:48px}
+.solution-page .solution-trust .detail-grid article{border:0;border-left:2px solid #ebb753;border-radius:0;box-shadow:none;padding:8px 18px}
+@media(max-width:750px){.solution-page .solution-split{grid-template-columns:1fr;padding-block:32px;gap:24px}.solution-page #solucion .split{grid-template-columns:1fr;padding-block:32px}.solution-page .solution-mobile .solution-device{order:2}}
