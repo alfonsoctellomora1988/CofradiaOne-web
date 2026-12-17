@@ -266,3 +266,8 @@ main > .contact:last-child{background:#faf7f3;color:#531020;border-top:1px solid
 main > .contact:last-child h2{color:#531020}
 main > .contact:last-child .section{padding-block:42px}
 main .btn.gold{background:linear-gradient(115deg,#ffe19a 0%,#ebb753 48%,#d59b38 100%);border:1px solid #f8d78a;color:#210d04;box-shadow:inset 0 1px 1px #fff2c680;border-radius:9px}
+
+/* CTA final independiente: no fusionar con la sección anterior ni con el footer. */
+main > .contact:last-child:not(#contacto){background:#fff;border:0;padding:24px clamp(20px,4vw,48px) 40px;color:#fffaf4}
+main > .contact:last-child:not(#contacto) > .wrap.section{background:var(--corporate-wine);border-radius:12px;padding:38px 24px;max-width:1256px}
+main > .contact:last-child:not(#contacto) h2{color:#fffaf4;margin-bottom:20px}
