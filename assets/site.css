@@ -206,3 +206,13 @@ body:has(.inner-page)>header .nav{min-height:94px;padding-block:8px}
 .inner-page .page-heading{background:linear-gradient(180deg,#350610,#531020);color:#fffaf4;padding:36px 0;text-align:center}
 .inner-page .page-heading h1{font:400 clamp(36px,4vw,60px)/1.15 "Bodoni 72",Didot,Baskerville,Georgia,serif;margin:0;color:#fffaf4}
 @media(max-width:1099px){header #links.open{background:#350610}body:has(.inner-page)>header .nav{min-height:76px}}
+
+/* Banner interior común: misma fotografía y transición que la portada. */
+body:has(.inner-page)>header{position:sticky;top:0;background:#350610}
+.inner-page .page-heading{padding:42px 0 48px;text-align:left;background:linear-gradient(180deg,#350610 0%,transparent 32%),linear-gradient(90deg,#350610ed 0%,#35061099 48%,transparent 85%),url(hero-editorial.webp) right center/cover no-repeat,#350610}
+.inner-page .page-heading .wrap{max-width:1600px;padding-inline:clamp(24px,6vw,100px)}
+.inner-page .page-heading .eyebrow{color:#ebb753;font:400 13px/1.5 Georgia,serif;letter-spacing:.2em;margin-bottom:12px}
+.inner-page .page-heading h1{font-style:italic;color:#ebb753}
+.inner-page .page-subtitle{color:#fffaf4;font-size:18px;margin:12px 0 0;max-width:36em}
+header #links a[aria-current="page"]:not(.btn){color:#ebb753}
+@media(max-width:650px){.inner-page .page-heading{padding:28px 0 32px;background-position:center,right center,right center}.inner-page .page-subtitle{font-size:16px}}
