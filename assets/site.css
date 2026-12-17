@@ -260,3 +260,9 @@ header #links a[aria-current="page"]:not(.btn){color:#ebb753;font-weight:700}
 /* Fondo corporativo único para paneles granates; los banners fotográficos conservan su composición. */
 :root{--corporate-wine:#350610}
 header,footer,main .contact,main .origin-quote,.solution-page .solution-identity{background:var(--corporate-wine)}
+
+/* Cierre comercial diferenciado del footer, en todas las páginas. */
+main > .contact:last-child{background:#faf7f3;color:#531020;border-top:1px solid #e8dfd5}
+main > .contact:last-child h2{color:#531020}
+main > .contact:last-child .section{padding-block:42px}
+main .btn.gold{background:linear-gradient(115deg,#ffe19a 0%,#ebb753 48%,#d59b38 100%);border:1px solid #f8d78a;color:#210d04;box-shadow:inset 0 1px 1px #fff2c680;border-radius:9px}
