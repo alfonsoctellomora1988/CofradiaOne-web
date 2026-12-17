@@ -32,8 +32,8 @@ header{background:#360610;color:#fff;border-bottom:1px solid #d5ab6240;box-shado
 header .wrap,.hero>.wrap{max-width:1600px;padding-inline:clamp(24px,6vw,100px)}
 header .brand img{width:clamp(200px,21vw,310px);background:white;border-radius:0;padding:0}
 header .brand{color:white}header #links .btn{background:linear-gradient(120deg,#ffdb88,#d49a37);color:#281600;border-radius:18px}
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:0;padding:clamp(48px,6vw,90px) 0;background:radial-gradient(ellipse at 0% 100%,#8a1633,transparent 55%),linear-gradient(125deg,#55091d,#29040b 80%)}
-.hero::before{content:"";position:absolute;inset:0 0 0 36%;z-index:-1;background:url(hero-editorial.jpg) right center/cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,#000 85%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 85%)}
+ .hero{position:relative;isolation:isolate;overflow:hidden;min-height:0;padding:clamp(48px,5vw,80px) 0;background:linear-gradient(90deg,#25030b38,transparent 76%),url(hero-editorial.webp) right center/cover no-repeat,#350610}
+ .hero::before{content:none}
 .hero-copy{width:76%;max-width:1050px}
 .hero .eyebrow{display:flex;align-items:center;justify-content:center;gap:18px;max-width:850px;font:600 clamp(12px,1.4vw,19px)/1.4 Georgia,serif;letter-spacing:.2em;margin-bottom:26px}
 .hero .eyebrow::before,.hero .eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#e6bf70)}
@@ -54,3 +54,8 @@ header .brand{color:white}header #links .btn{background:linear-gradient(120deg,#
 main h2{font-family:Georgia,serif;font-weight:500}
 @media(max-width:1099px){header #links{background:#360610;color:white}.hero-copy{width:90%}}
 @media(max-width:650px){header .brand img{width:min(220px,58vw)}.hero-copy{width:100%}.hero::before{left:25%;opacity:.25}.hero h1{font-size:clamp(34px,8vw,48px)}.hero .eyebrow{font-size:11px;gap:8px}.hero-intro{gap:12px}.hero-intro svg{width:36px}.hero-intro p{padding-left:12px;font-size:17px}.hero .hero-copy .hero-claim{font-size:25px}.hero .actions{gap:12px}.hero .actions .btn{min-height:52px;padding:12px 20px}}
+
+/* Fondo panorámico completo aprobado: sin capas fotográficas recortadas. */
+.hero-copy{width:72%;max-width:1000px}.hero h1{font-size:clamp(38px,4.7vw,80px)}.hero .eyebrow{max-width:850px}.hero .hero-copy .hero-claim{font-size:clamp(25px,2.7vw,42px)}
+@media(max-width:900px){.hero{background-image:linear-gradient(90deg,#25030b99,#25030b44),url(hero-editorial.webp);background-position:center,65% center}.hero-copy{width:90%}}
+@media(max-width:650px){.hero{background-image:linear-gradient(90deg,#25030bb8,#25030b88),url(hero-editorial.webp);background-position:center,35% center}.hero-copy{width:100%}.hero h1{font-size:clamp(34px,8vw,48px)}.hero .hero-copy .hero-claim{font-size:25px}}
