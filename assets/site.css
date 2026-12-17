@@ -59,3 +59,21 @@ main h2{font-family:Georgia,serif;font-weight:500}
 .hero-copy{width:72%;max-width:1000px}.hero h1{font-size:clamp(38px,4.7vw,80px)}.hero .eyebrow{max-width:850px}.hero .hero-copy .hero-claim{font-size:clamp(25px,2.7vw,42px)}
 @media(max-width:900px){.hero{background-image:linear-gradient(90deg,#25030b99,#25030b44),url(hero-editorial.webp);background-position:center,65% center}.hero-copy{width:90%}}
 @media(max-width:650px){.hero{background-image:linear-gradient(90deg,#25030bb8,#25030b88),url(hero-editorial.webp);background-position:center,35% center}.hero-copy{width:100%}.hero h1{font-size:clamp(34px,8vw,48px)}.hero .hero-copy .hero-claim{font-size:25px}}
+
+/* Ajuste de proporciones de la cabecera y del fondo panorámico. */
+header .nav{min-height:72px;padding-block:8px}
+header .brand img{display:block;width:auto;height:56px;max-width:100%;object-fit:contain}
+header .brand img[hidden]{display:none}
+header #links .btn{padding:9px 18px;border-radius:10px}
+html{scroll-padding-top:82px}
+.hero{padding:clamp(34px,3.2vw,56px) 0}
+.hero h1{font-size:clamp(36px,4.2vw,68px);margin-bottom:18px}
+.hero .eyebrow{margin-bottom:18px}
+.hero-intro{margin:18px 0}
+.hero-intro p{font-size:clamp(16px,1.35vw,21px)}
+.hero-ornament{margin:16px 0 12px;font-size:28px}
+.hero .hero-copy .hero-claim{font-size:clamp(23px,2.2vw,34px);padding-bottom:20px;margin-bottom:22px}
+.hero .actions .btn{min-height:48px;padding:10px 24px;font-size:16px;border-radius:9px}
+@media(min-width:1100px){.hero{background-size:cover,100% auto;background-position:center,right center}}
+@media(max-width:1099px){.hero{background-size:cover,cover}}
+@media(max-width:650px){header .nav{min-height:64px}header .brand img{height:46px;width:auto;max-width:58vw}.hero{padding:36px 0}.hero h1{font-size:clamp(32px,8vw,46px)}.hero .hero-copy .hero-claim{font-size:24px}}
