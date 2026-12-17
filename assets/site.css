@@ -346,3 +346,8 @@ main > .contact:last-child:not(#contacto) h2{color:#fffaf4;margin-bottom:20px}
 
 /* Mostrar la fotografía completa, sin recorte vertical ni ampliación artificial. */
 .nosotros-page .our-vision .story-photo img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center}
+
+/* Franja compacta: encuadre centrado en el conjunto arquitectónico. */
+.nosotros-page .our-vision .story-photo{background:#350610;overflow:hidden}.nosotros-page .our-vision .story-photo img{width:100%;height:clamp(300px,38vw,650px);object-fit:cover;object-position:center 40%}
+@media(min-width:1500px){.nosotros-page .our-vision .story-photo img{height: min(42vw,780px);object-position:center 40%}}
+@media(max-width:750px){.nosotros-page .our-vision .story-photo img{height:auto;object-fit:contain}}
