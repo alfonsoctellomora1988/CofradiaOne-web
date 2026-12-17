@@ -173,3 +173,30 @@ body:has(.hero)>header .nav{min-height:94px;padding-block:8px}
 header #links a:not(.btn){font-family:"Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:15px;letter-spacing:.015em;color:#fffaf4}
 header #links a:not(.btn):hover{color:#ebb753}
 @media(min-width:1200px){header #links{gap:clamp(16px,1.55vw,26px)}}
+
+/* Identidad editorial de las secciones interiores. Cabecera y hero aprobados intactos. */
+main > :not(.hero){--section-wine:#531020;--section-gold:#ebb753;--section-ink:#62545a}
+main > :not(.hero) h2{font-family:"Bodoni 72",Didot,Baskerville,Georgia,serif;font-weight:400;letter-spacing:.005em;line-height:1.18}
+main > :not(.hero) .eyebrow{font-weight:500;letter-spacing:.2em;color:#876019}
+.features{gap:clamp(12px,2vw,28px);padding-block:42px}
+.features article{padding:12px 8px}
+.features .feature-icon{width:60px;height:60px;border-radius:50%;background:#fbf6ed;border-color:#e6d3ac;color:#781027}
+.features h3{font-weight:600;color:#531020;margin:14px 0 8px}
+.features p{line-height:1.55;margin-bottom:0}
+main .soft{background:#faf7f3}
+main .detail-grid{gap:24px}
+main .detail-grid article{border:1px solid #e8dfd5;border-top:2px solid #ebb753;border-radius:10px;padding:26px;box-shadow:0 5px 18px #53102008}
+main .detail-grid h3{font-weight:600;color:#531020;line-height:1.35}
+main .detail-grid p,main .faq details p{color:#62545a}
+main .origin{background:#fcf8f0}
+main .origin-quote{background:linear-gradient(135deg,#651b32,#350610);border-top-color:#ebb753}
+main .origin-quote blockquote{font-family:"Bodoni 72",Didot,Baskerville,Georgia,serif;font-weight:400}
+main .faq summary{font-weight:500;padding:4px 0}
+main .faq details[open] summary{color:#781027}
+main .contact{background:linear-gradient(135deg,#531020,#350610)}
+main .contact .eyebrow{color:#ebb753}
+main .contact-form{border:1px solid #e8dfd5;box-shadow:0 12px 32px #21030b20}
+footer{background:#350610}
+footer .footer-grid h3,footer .footer-claim{color:#ebb753}
+@media(max-width:900px){main .detail-grid{gap:16px}.features{padding-block:32px}}
+@media(max-width:650px){main .detail-grid article{padding:20px}.features{gap:16px}.features article{padding:8px 0}.features .feature-icon{width:48px;height:48px}.features h3{font-size:15px}main > :not(.hero) h2{font-size:clamp(28px,7vw,36px)}}
