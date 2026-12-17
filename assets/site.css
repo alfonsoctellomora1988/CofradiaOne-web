@@ -149,3 +149,13 @@ body:has(.hero)>header .nav{min-height:94px;padding-block:8px}
 
 /* Descripción subordinada al titular, con líneas equilibradas. */
 @media(min-width:1100px){.hero-intro{max-width:70%;}.hero-intro p{text-wrap:balance;max-width:34em;min-width:0}}
+
+/* Dorado corporativo de portada: RGB 235, 183, 83. */
+.hero{--hero-gold:#ebb753}
+.hero h1 em,.hero .eyebrow,.hero-ornament{color:var(--hero-gold)}
+.hero .eyebrow::before,.hero .eyebrow::after,.hero-ornament::before,.hero-ornament::after{background:linear-gradient(90deg,transparent,var(--hero-gold))}
+.hero .hero-claim:after{background:var(--hero-gold)}
+.hero .gold,header #links .btn{background:#ebb753;color:#210d04}
+.hero .outline{border-color:var(--hero-gold)}
+.hero .actions .btn{min-height:44px;font-size:16px;padding:10px 22px;border-radius:9px}
+.hero .actions{gap:20px}
