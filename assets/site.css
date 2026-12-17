@@ -159,3 +159,8 @@ body:has(.hero)>header .nav{min-height:94px;padding-block:8px}
 .hero .outline{border-color:var(--hero-gold)}
 .hero .actions .btn{min-height:44px;font-size:16px;padding:10px 22px;border-radius:9px}
 .hero .actions{gap:20px}
+
+/* Acabado dorado satinado de la referencia, manteniendo dimensiones compactas. */
+.hero .gold,header #links .btn{background:linear-gradient(115deg,#ffe19a 0%,#ebb753 48%,#d59b38 100%);border:1px solid #f8d78a;color:#210d04;box-shadow:inset 0 1px 1px #fff2c680}
+.hero .outline{background:transparent;border:2px solid #f2ce80;color:#fffaf4}
+.hero .gold:hover,header #links .btn:hover{background:linear-gradient(115deg,#ffe8ad,#ebb753 55%,#dfa645)}
