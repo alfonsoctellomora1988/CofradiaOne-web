@@ -402,3 +402,6 @@ header #links a:not(.btn){position:relative;text-decoration:none}header #links a
 
 /* Jerarquía de texto y enlaces en el footer corporativo. */
 .corporate-footer .footer-contact > p:not(.footer-location){color:#c3a9aa;font-size:14px;font-weight:400}.corporate-footer .footer-contact > a:not(.footer-demo){color:#f1e5e5}
+
+/* Cabeceras interiores: subtítulo alineado con el título y la entradilla. */
+main.inner-page .page-heading p.page-subtitle{margin:12px 0 0;padding:0;text-indent:0;text-align:left;text-align-last:left;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:clamp(16px,1.35vw,19px);line-height:1.55;letter-spacing:.025em;color:#fffaf4;max-width:42em}
