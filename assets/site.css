@@ -77,3 +77,9 @@ html{scroll-padding-top:82px}
 @media(min-width:1100px){.hero{background-size:cover,100% auto;background-position:center,right center}}
 @media(max-width:1099px){.hero{background-size:cover,cover}}
 @media(max-width:650px){header .nav{min-height:64px}header .brand img{height:46px;width:auto;max-width:58vw}.hero{padding:36px 0}.hero h1{font-size:clamp(32px,8vw,46px)}.hero .hero-copy .hero-claim{font-size:24px}}
+
+/* Marca original transparente, con presencia sin sobredimensionar la navegación. */
+header .brand img{background:transparent;padding:0;border:0;border-radius:0;height:82px;width:auto;max-width: min(300px,100%);object-fit:contain}
+header .nav{min-height:94px;padding-block:6px}
+html{scroll-padding-top:104px}
+@media(max-width:650px){header .brand img{height:64px;max-width:64vw}header .nav{min-height:76px}html{scroll-padding-top:86px}}
