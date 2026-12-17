@@ -256,3 +256,7 @@ header #links a[aria-current="page"]:not(.btn){color:#ebb753}
 .solution-page .trust-icon{width:40px;height:40px}
 
 header #links a[aria-current="page"]:not(.btn){color:#ebb753;font-weight:700}
+
+/* Fondo corporativo único para paneles granates; los banners fotográficos conservan su composición. */
+:root{--corporate-wine:#350610}
+header,footer,main .contact,main .origin-quote,.solution-page .solution-identity{background:var(--corporate-wine)}
