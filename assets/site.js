@@ -10,3 +10,40 @@ mobile.addEventListener('change',closeMenu);
 
 // La maqueta no debe transmitir información, ni siquiera mediante envío implícito.
 document.querySelector('#demo-form')?.addEventListener('submit',e=>e.preventDefault());
+
+/* Entrada editorial de bloques al llegar al viewport; nunca ocultar contenido
+   fuera de una animación activa. No animar destinos de enlaces internos. */
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !('IntersectionObserver' in window)) return;
+  const selectors = [
+    'main > section:not(.hero):not(.page-heading):not(.module-catalog) > .wrap',
+    'main .module-description', 'main .module-devices',
+    'main .story-photo', 'main .origin-media'
+  ].join(',');
+  const targets = [...document.querySelectorAll(selectors)].filter(el =>
+    !el.closest('.hero,.page-heading') &&
+    !el.querySelector('.module-description,.module-devices,.story-photo,.origin-media') &&
+    !el.closest('.guide-flip') &&
+    !el.closest('[id]')?.matches(':target')
+  );
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (!reduced.matches && !entry.target.contains(document.activeElement)) {
+        entry.target.classList.add('c1-enter');
+        entry.target.addEventListener('animationend', () => entry.target.classList.remove('c1-enter'), {once:true});
+      }
+    }
+  }, {threshold:0, rootMargin:'0px 0px -24px 0px'});
+  for (const el of targets) {
+    if (el.getBoundingClientRect().top >= window.innerHeight) observer.observe(el);
+  }
+  reduced.addEventListener?.('change', event => {
+    if (event.matches) {
+      observer.disconnect();
+      document.querySelectorAll('.c1-enter').forEach(el => el.classList.remove('c1-enter'));
+    }
+  });
+})();
