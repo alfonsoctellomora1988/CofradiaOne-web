@@ -405,3 +405,25 @@ header #links a:not(.btn){position:relative;text-decoration:none}header #links a
 
 /* Cabeceras interiores: subtítulo alineado con el título y la entradilla. */
 main.inner-page .page-heading p.page-subtitle{margin:12px 0 0;padding:0;text-indent:0;text-align:left;text-align-last:left;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:clamp(16px,1.35vw,19px);line-height:1.55;letter-spacing:.025em;color:#fffaf4;max-width:42em}
+
+/* Movimiento editorial: contenido visible por defecto, sin dependencia de JS. */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes c1-enter{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+  @keyframes c1-device{from{opacity:0;translate:12px 0}to{opacity:1;translate:0 0}}
+  @keyframes c1-fade{from{opacity:.35}to{opacity:1}}
+  .hero-copy > *, .page-heading .wrap > *{animation:c1-enter .55s ease-out both}
+  .hero-copy > :nth-child(2),.page-heading .wrap > :nth-child(2){animation-delay:.08s}
+  .hero-copy > :nth-child(3),.page-heading .wrap > :nth-child(3){animation-delay:.16s}
+  .hero-copy > :nth-child(4){animation-delay:.24s}
+  .c1-enter{animation:c1-enter .48s ease-out both}
+  .module-devices.c1-enter{animation-name:c1-device}
+  .nosotros-page .story-photo.c1-enter,.nosotros-page .origin-media.c1-enter{animation-name:c1-fade}
+  .c1-enter:focus-within{animation:none}
+  .btn{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .btn:not(:disabled):hover{box-shadow:0 3px 14px #ebb75330}
+  .recursos-page .resource-faq-groups details[open] > p{animation:c1-enter .28s ease-out both}
+}
+@media (prefers-reduced-motion:reduce){
+  .c1-enter,.hero-copy > *,.page-heading .wrap > *,.recursos-page .resource-faq-groups details > p{animation:none!important}
+  .guide-inner,.guide-front,.guide-back,.btn,header #links a,header #links a::after{transition:none!important}
+}
