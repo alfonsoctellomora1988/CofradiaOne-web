@@ -21,7 +21,7 @@ class Page(HTMLParser):
             self.links.append(a['href'])
         if tag in ('img', 'script') and 'src' in a:
             self.assets.append(a['src'])
-        if tag == 'link' and a.get('rel') in ('stylesheet', 'icon'):
+        if tag == 'link' and a.get('rel') in ('stylesheet', 'icon', 'apple-touch-icon', 'manifest'):
             self.assets.append(a['href'])
 
 parser = argparse.ArgumentParser()
@@ -62,9 +62,9 @@ for name, page in pages.items():
         elif u.fragment and u.fragment not in pages[target].ids:
             errors.append('Missing anchor: ' + href)
 assets = {asset for page in pages.values() for asset in page.assets}
-assets.add('assets/hero-editorial.webp')
+assets.update(('assets/hero-editorial.webp', 'assets/social-preview.jpg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable.png'))
 for asset in assets:
-    if not (ROOT / asset).is_file():
+    if not (ROOT / asset.lstrip('/')).is_file():
         if not args.release and asset in ('assets/logo.png', 'assets/hero-editorial.webp'):
             print('PENDING:', asset)
         else:
