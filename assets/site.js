@@ -47,3 +47,45 @@ document.querySelector('#demo-form')?.addEventListener('submit',e=>e.preventDefa
     }
   });
 })();
+
+/* FAQ: animar el cierre antes de retirar el atributo open.
+   El summary conserva su activación nativa por teclado. */
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  for (const details of document.querySelectorAll('.resource-faq-groups details')) {
+    const summary = details.querySelector('summary');
+    const answer = details.querySelector('p');
+    if (!summary || !answer || !answer.animate) continue;
+    let closing = null;
+    summary.addEventListener('click', event => {
+      if (closing) {
+        event.preventDefault();
+        closing.cancel();
+        closing = null;
+        return;
+      }
+      if (!details.open || reduced.matches) return;
+      event.preventDefault();
+      const height = answer.getBoundingClientRect().height;
+      const margin = getComputedStyle(answer).marginBottom;
+      const animation = answer.animate([
+        {height: height + 'px', opacity: 1, marginBottom: margin, overflow: 'hidden'},
+        {height: '0px', opacity: 0, marginBottom: '0px', overflow: 'hidden'}
+      ], {duration: 280, easing: 'ease-in-out', fill: 'forwards'});
+      closing = animation;
+      animation.onfinish = () => {
+        if (closing !== animation) return;
+        details.open = false;
+        closing = null;
+        animation.cancel();
+      };
+    });
+    reduced.addEventListener?.('change', event => {
+      if (event.matches && closing) {
+        closing.cancel();
+        closing = null;
+        details.open = false;
+      }
+    });
+  }
+})();
