@@ -439,3 +439,39 @@ main.inner-page .page-heading p.page-subtitle{margin:12px 0 0;padding:0;text-ind
 header .nav,header #links{background-color:#350610}
 .nosotros-page .founder-grid .founder-label,.recursos-page .resource-library .guide-front .eyebrow,.recursos-page .resource-support-panel .eyebrow,.recursos-page .resource-support-panel .resource-support-motto{color:#876019}
 .nosotros-page .our-manifesto .wrap .eyebrow,.recursos-page .resource-transition .wrap .eyebrow{color:#ebb753}
+
+/* Responsive refinements: desktop composition remains unchanged. */
+@media(max-width:1099px){
+ header .menu{width:44px;height:44px;min-width:44px;padding:0;border:1px solid #ebb753;border-radius:8px;background:#350610;color:#ebb753;font-size:0;position:relative}
+ header .menu::before{content:"";position:absolute;left:11px;right:11px;top:13px;height:2px;background:currentColor;box-shadow:0 7px currentColor,0 14px currentColor}
+ header .menu[aria-expanded="true"]::before{top:20px;transform:rotate(45deg);box-shadow:none}
+ header .menu[aria-expanded="true"]::after{content:"";position:absolute;left:11px;right:11px;top:20px;height:2px;background:currentColor;transform:rotate(-45deg)}
+ .hero{background-image:linear-gradient(180deg,#350610,transparent 125px),linear-gradient(90deg,#25030be8 0%,#25030bc4 48%,#25030b55 100%),url(hero-editorial.webp)}
+}
+@media(max-width:650px){
+ .hero{padding-block:26px 32px}
+ .hero h1{font-size:clamp(32px,8.5vw,43px);margin-bottom:16px}
+ .hero .eyebrow,.hero-intro,.hero .hero-copy .hero-claim,.hero .actions{max-width:100%;width:100%}
+ .hero-intro{gap:12px}
+ .hero-intro svg{width:36px;flex-shrink:0}
+ .hero .hero-copy .hero-claim{font-size:clamp(22px,6vw,27px);margin-bottom:16px;padding-bottom:18px}
+ .hero .actions{gap:10px}
+ .hero .actions .btn{font-size:14px;padding:9px 14px}
+ .preview{border-width:5px;border-radius:12px}
+ .preview-body{grid-template-columns:64px minmax(0,1fr);min-height:180px}
+ .preview-body aside{font-size:10px;line-height:2;padding:5px}
+ .preview-body>div{padding:8px}
+ .preview-head{padding:8px;font-size:13px}
+ .preview .tiles{gap:4px}
+ .preview .tiles div{font-size:10px;padding:8px 2px;overflow-wrap:anywhere}
+ .corporate-footer{padding:28px 0 16px}
+ .corporate-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+ .corporate-footer .footer-identity{grid-column:1/-1}
+ .corporate-footer .footer-logo{margin-bottom:12px}
+ .corporate-footer .footer-logo img{width:220px}
+ .corporate-footer .footer-grid h3{margin:4px 0 10px}
+ .corporate-footer .footer-grid nav a,.corporate-footer .footer-contact a{font-size:13px;margin:6px 0;overflow-wrap:anywhere}
+ .corporate-footer .footer-contact p,.corporate-footer .footer-intro{font-size:13px}
+ .corporate-footer .footer-contact .footer-demo{padding:8px 10px}
+ .corporate-footer .footer-bottom{margin-top:18px;padding-top:14px}
+}
