@@ -434,3 +434,8 @@ main.inner-page .page-heading p.page-subtitle{margin:12px 0 0;padding:0;text-ind
 .preview-title{font-size:1.17em;font-weight:700;margin-top:0;margin-bottom:1em;line-height:inherit;text-align:left!important}
 .skip:focus{position:fixed;left:12px;top:12px;padding:12px 18px;background:#fff;color:#350610;z-index:1000;outline:3px solid #98702c}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Lighthouse: explicit opaque navigation background and accessible secondary gold. */
+header .nav,header #links{background-color:#350610}
+.nosotros-page .founder-grid .founder-label,.recursos-page .resource-library .guide-front .eyebrow,.recursos-page .resource-support-panel .eyebrow,.recursos-page .resource-support-panel .resource-support-motto{color:#876019}
+.nosotros-page .our-manifesto .wrap .eyebrow,.recursos-page .resource-transition .wrap .eyebrow{color:#ebb753}
