@@ -57,7 +57,10 @@ for name, page in pages.items():
         if u.scheme or u.netloc:
             continue
         target = u.path.lstrip('/') or name
-        if target not in pages:
+        if target.startswith('assets/capturas/') and target.endswith('.webp'):
+            if not (ROOT / target).is_file():
+                errors.append('Missing capture: ' + href)
+        elif target not in pages:
             errors.append('Missing page: ' + href)
         elif u.fragment and u.fragment not in pages[target].ids:
             errors.append('Missing anchor: ' + href)
