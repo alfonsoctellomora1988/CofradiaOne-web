@@ -1,0 +1,16 @@
+/* Capturas reales de la demo, sin recortes de la interfaz. */
+.capture-showcase{margin:0;min-width:0;padding:0!important;align-self:center;max-width:100%}
+.capture-layout{display:flex;align-items:flex-end;justify-content:center;gap:12px;padding:8px 0 0;min-width:0}
+.capture-screen{display:block;min-width:0;overflow:hidden;background:#272327;border:1px solid #49424a;box-shadow:0 10px 24px #35061022;text-decoration:none}
+.capture-screen:focus-visible,.capture-links a:focus-visible{outline:3px solid #a87d33;outline-offset:3px}
+.capture-screen img{display:block;width:100%;height:auto;background:#fff}
+.capture-desktop{width:100%;border-radius:11px;padding:7px 7px 15px}
+.capture-phone{width:min(42%,210px);border-radius:18px;padding:5px}
+.capture-phone img{border-radius:12px}
+.capture-pair .capture-desktop{flex:1}
+.capture-pair .capture-phone{width:25%;flex:0 0 25%}
+.capture-single-phone .capture-phone{width:min(48%,250px)}
+.capture-showcase figcaption{font-size:.84rem;text-align:center;margin:15px 0 0;color:inherit;opacity:.85}
+.capture-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.capture-links a{font-size:.86rem;text-decoration:underline;text-underline-offset:3px;color:inherit;padding:5px 8px}
+@media(max-width:540px){.capture-layout{gap:7px}.capture-desktop{padding:4px 4px 9px;border-radius:7px}.capture-phone{padding:3px;border-radius:10px}.capture-phone img{border-radius:7px}.capture-showcase figcaption{font-size:.78rem}.capture-pair .capture-phone{flex-basis:28%;width:28%}}
