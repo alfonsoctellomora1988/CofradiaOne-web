@@ -97,13 +97,23 @@ for name in sorted(details):
         errors.append(f'Missing active catalog navigation: {name}')
     if html.count('class="screen-explanation"') != html.count('class="detail-figure '):
         errors.append(f'Each screenshot needs an explanation: {name}')
-    if 'class="detail-practice"' not in html:
+    if 'class="detail-practice" aria-labelledby="caso-practico"' not in html:
         errors.append(f'Missing practical example: {name}')
     capabilities = re.findall(r'<section class="detail-capabilities">.*?</section>', html, re.S)
     if len(capabilities) != 1 or capabilities[0].count('<article>') != 6:
         errors.append(f'Expected six explained capabilities: {name}')
-    if '<h3>Un caso práctico</h3>' not in html or 'class="related-context"' not in html:
+    if '<h2 id="caso-practico">Caso práctico</h2>' not in html or 'class="related-context"' not in html:
         errors.append(f'Missing expanded workflow or module context: {name}')
+    if html.index('class="detail-practice"') > html.index('class="detail-gallery"'):
+        errors.append(f'Practical case must be visible before the screenshots: {name}')
+    back = re.search(r'<a class="detail-back" href="([^"]+)">', html)
+    return_link = re.search(r'<nav class="detail-return"[^>]*><a href="([^"]+)">Volver a todas las funcionalidades</a></nav>', html)
+    if not back or not return_link or back.group(1) != return_link.group(1):
+        errors.append(f'Missing independent catalog return link: {name}')
+    related = re.search(r'<nav class="detail-links"[^>]*>.*?</nav>', html, re.S)
+    if not related or 'href="funcionalidades.html"' in related.group():
+        errors.append(f'Catalog return should not be a related feature: {name}')
+
 
 # The complete capture catalog remains reachable through the dedicated pages.
 all_captures = {f'assets/capturas/{p.name}' for p in (ROOT / 'assets/capturas').glob('*.webp')}
