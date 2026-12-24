@@ -77,6 +77,19 @@ import re
 details = {name for name in pages if name.startswith('funcionalidad-')}
 if len(details) != 12:
     errors.append(f'Expected 12 detail pages, got {len(details)}')
+# Every detailed screen must have an adjacent explanation, and the parent
+# catalog must remain selected in the shared navigation.
+detail_css = (ROOT / 'assets/detalles.css').read_text()
+if 'a[aria-current="location"]:not(.btn){color:#ebb753;font-weight:700}' not in detail_css:
+    errors.append('Missing active catalog navigation style')
+for name in sorted(details):
+    html = (ROOT / name).read_text()
+    if 'href="funcionalidades.html" aria-current="location"' not in html:
+        errors.append(f'Missing active catalog navigation: {name}')
+    if html.count('class="screen-explanation"') != html.count('class="detail-figure '):
+        errors.append(f'Each screenshot needs an explanation: {name}')
+    if 'class="detail-practice"' not in html:
+        errors.append(f'Missing practical example: {name}')
 if not details.issubset(set(pages['funcionalidades.html'].links)):
     errors.append('Detail page missing from catalog navigation')
 if len(list((ROOT / 'assets/capturas').glob('*.webp'))) != 21:
