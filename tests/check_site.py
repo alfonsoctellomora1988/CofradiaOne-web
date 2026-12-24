@@ -99,6 +99,17 @@ for name in sorted(details):
         errors.append(f'Each screenshot needs an explanation: {name}')
     if 'class="detail-practice"' not in html:
         errors.append(f'Missing practical example: {name}')
+# The complete capture catalog remains reachable through the dedicated pages.
+all_captures = {f'assets/capturas/{p.name}' for p in (ROOT / 'assets/capturas').glob('*.webp')}
+detail_capture_links = {link for name in details for link in pages[name].links if link.startswith('assets/capturas/')}
+if not all_captures.issubset(detail_capture_links):
+    errors.append('Capture missing from detail pages')
+for name in {'index.html', 'solucion.html', 'funcionalidades.html'} | details:
+    html = (ROOT / name).read_text()
+    if 'class="capture-links"' in html:
+        errors.append(f'Redundant capture links: {name}')
+    if html.count('class="capture-screen ') != html.count('class="capture-zoom"'):
+        errors.append(f'Missing visual zoom cue: {name}')
 if not details.issubset(set(pages['funcionalidades.html'].links)):
     errors.append('Detail page missing from catalog navigation')
 if len(list((ROOT / 'assets/capturas').glob('*.webp'))) != 21:
