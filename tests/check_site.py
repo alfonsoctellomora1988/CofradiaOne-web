@@ -74,6 +74,15 @@ for asset in assets:
             errors.append('Missing asset: ' + asset)
 # CSS background references and catalog navigation are also local resources.
 import re
+# All corporate pages close with the approved support band just before the footer.
+support_pattern = r'<section class="support-band">.*?</section>'
+reference = re.search(support_pattern, (ROOT / 'funcionalidades.html').read_text(), re.S).group()
+for name in pages:
+    html = (ROOT / name).read_text()
+    if re.findall(support_pattern, html, re.S) != [reference]:
+        errors.append(f'Missing, duplicate or inconsistent support band: {name}')
+    if not re.search(support_pattern + r'\s*</main>\s*<footer class="corporate-footer"', html, re.S):
+        errors.append(f'Support band must immediately precede footer: {name}')
 details = {name for name in pages if name.startswith('funcionalidad-')}
 if len(details) != 12:
     errors.append(f'Expected 12 detail pages, got {len(details)}')

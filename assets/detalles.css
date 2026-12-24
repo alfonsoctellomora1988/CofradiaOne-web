@@ -4,7 +4,7 @@
 .detail-links a:hover{background:#350610;color:#fffaf4;border-color:#350610}
 .detail-page .detail-back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;color:#f5d58b;font-size:.94rem;font-weight:600}
 .detail-page .detail-back:hover{text-decoration:underline}
-.detail-page .section{padding-block:clamp(28px,5vw,62px)}
+.detail-page > :not(.support-band) .section{padding-block:clamp(28px,5vw,62px)}
 .detail-page .detail-intro .section,.detail-page .detail-gallery .section,.detail-page .detail-related .section{max-width:1180px}
 .detail-page .detail-lead{max-width:850px;margin:0 auto 30px}
 .detail-page .detail-lead p,.detail-page .detail-features p{font-size:1rem;text-align:justify;hyphens:auto}
