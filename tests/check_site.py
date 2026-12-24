@@ -29,7 +29,7 @@ parser.add_argument('--release', action='store_true')
 args = parser.parse_args()
 errors = []
 pages = {}
-for name in ('index.html','solucion.html','funcionalidades.html','planes.html','recursos.html','contacto.html','legal.html','nosotros.html'):
+for name in ('index.html','solucion.html','funcionalidades.html','planes.html','recursos.html','contacto.html','legal.html','nosotros.html', *(p.name for p in sorted(ROOT.glob('funcionalidad-*.html')))):
     path = ROOT / name
     if not path.is_file():
         errors.append('Missing page: ' + name)
@@ -72,6 +72,19 @@ for asset in assets:
             print('PENDING:', asset)
         else:
             errors.append('Missing asset: ' + asset)
+# CSS background references and catalog navigation are also local resources.
+import re
+details = {name for name in pages if name.startswith('funcionalidad-')}
+if len(details) != 12:
+    errors.append(f'Expected 12 detail pages, got {len(details)}')
+if not details.issubset(set(pages['funcionalidades.html'].links)):
+    errors.append('Detail page missing from catalog navigation')
+if len(list((ROOT / 'assets/capturas').glob('*.webp'))) != 21:
+    errors.append('Expected 21 real demo captures')
+for css in (ROOT / 'assets').glob('*.css'):
+    for ref in re.findall(r'url\(\s*[\"\']?([^\"\')]+)', css.read_text()):
+        if not urlsplit(ref).scheme and not (css.parent / ref).is_file():
+            errors.append(f'Missing CSS resource: {css.name}: {ref}')
 for error in errors:
     print('FAIL:', error)
 if not errors:
