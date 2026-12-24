@@ -47,3 +47,14 @@ header #links a[aria-current="location"]:not(.btn)::after{background:#ebb753;box
 .detail-page .practice-content{max-width:1040px;margin:auto;padding:clamp(22px,4vw,40px);border-left:4px solid #a87d33;background:#faf7f3}
 .detail-page .practice-content h2{text-align:left;margin-bottom:16px;font-size:clamp(1.6rem,3vw,2.15rem)}
 @media(max-width:700px){.detail-page .screen-details{gap:24px;margin-top:24px}.detail-page .screen-detail{gap:18px;padding:18px}.detail-page .screen-detail-phone{grid-template-columns:minmax(0,1fr)}.detail-page .screen-detail-phone .detail-phone{max-width:235px}.detail-page .screen-explanation p,.detail-page .practice-content p{text-align:left}}
+
+/* Contenido editorial: herramientas y conexiones concretas, sin alterar los enlaces aprobados. */
+.detail-page .detail-capabilities .section{max-width:1180px;padding-top:0}
+.detail-page .detail-capabilities h2{text-align:center;margin:0 auto 30px;max-width:850px}
+.detail-page .capabilities-grid{max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,64px);row-gap:24px}
+.detail-page .capabilities-grid article{min-width:0;padding:16px 0 0;border-top:1px solid #dfd1bd}
+.detail-page .capabilities-grid h3{color:#531020;font-size:1.13rem;line-height:1.4;margin:0 0 8px}
+.detail-page .capabilities-grid p,.detail-page .related-context{font-size:1rem;line-height:1.75;color:#51434a;text-align:justify;hyphens:auto;margin:0}
+.detail-page .practice-content h3{color:#531020;font-size:1.15rem;line-height:1.4;margin:22px 0 8px}
+.detail-page .related-context{max-width:800px;margin:12px auto 0}
+@media(max-width:700px){.detail-page .capabilities-grid{grid-template-columns:minmax(0,1fr);row-gap:18px}.detail-page .capabilities-grid p,.detail-page .related-context{text-align:left}.detail-page .detail-capabilities h2{margin-bottom:20px}}

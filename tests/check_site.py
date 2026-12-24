@@ -99,6 +99,12 @@ for name in sorted(details):
         errors.append(f'Each screenshot needs an explanation: {name}')
     if 'class="detail-practice"' not in html:
         errors.append(f'Missing practical example: {name}')
+    capabilities = re.findall(r'<section class="detail-capabilities">.*?</section>', html, re.S)
+    if len(capabilities) != 1 or capabilities[0].count('<article>') != 6:
+        errors.append(f'Expected six explained capabilities: {name}')
+    if '<h3>Un caso práctico</h3>' not in html or 'class="related-context"' not in html:
+        errors.append(f'Missing expanded workflow or module context: {name}')
+
 # The complete capture catalog remains reachable through the dedicated pages.
 all_captures = {f'assets/capturas/{p.name}' for p in (ROOT / 'assets/capturas').glob('*.webp')}
 detail_capture_links = {link for name in details for link in pages[name].links if link.startswith('assets/capturas/')}
