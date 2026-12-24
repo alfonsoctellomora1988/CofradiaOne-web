@@ -9,7 +9,7 @@ Ejecutar `python3 -m http.server 8000` desde la raíz y abrir http://localhost:8
 ## Pendientes de publicación
 
 - Recursos gráficos originales y logotipos incorporados; se utiliza assets/hero-editorial.webp.
-- Capturas reales de la demo integradas en Inicio, Solución y Funcionalidades (21 recursos WebP; ampliación en nueva pestaña). Doce páginas de detalle accesibles desde Funcionalidades.
+- Capturas reales de la demo integradas en Inicio, Solución y Funcionalidades (33 recursos WebP (31 capturas y dos vistas de documentos de la demo); ampliación en nueva pestaña. Trece páginas de detalle accesibles desde Funcionalidades, incluida Mis cobros, con el recorrido del cobrador desde el móvil y el ordenador.
 - Aprobar precios, textos legales y tratamiento de datos.
 - Habilitar contacto y demo con validación en servidor y protección antiabuso.
 - Certificar navegación, accesibilidad y diseño responsive.

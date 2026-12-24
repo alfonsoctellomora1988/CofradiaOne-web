@@ -84,8 +84,8 @@ for name in pages:
     if not re.search(support_pattern + r'\s*</main>\s*<footer class="corporate-footer"', html, re.S):
         errors.append(f'Support band must immediately precede footer: {name}')
 details = {name for name in pages if name.startswith('funcionalidad-')}
-if len(details) != 12:
-    errors.append(f'Expected 12 detail pages, got {len(details)}')
+if len(details) != 13:
+    errors.append(f'Expected 13 detail pages, got {len(details)}')
 # Every detailed screen must have an adjacent explanation, and the parent
 # catalog must remain selected in the shared navigation.
 detail_css = (ROOT / 'assets/detalles.css').read_text()
@@ -128,8 +128,8 @@ for name in {'index.html', 'solucion.html', 'funcionalidades.html'} | details:
         errors.append(f'Missing visual zoom cue: {name}')
 if not details.issubset(set(pages['funcionalidades.html'].links)):
     errors.append('Detail page missing from catalog navigation')
-if len(list((ROOT / 'assets/capturas').glob('*.webp'))) != 21:
-    errors.append('Expected 21 real demo captures')
+if len(list((ROOT / 'assets/capturas').glob('*.webp'))) != 33:
+    errors.append('Expected 33 real demo captures and document previews')
 for css in (ROOT / 'assets').glob('*.css'):
     for ref in re.findall(r'url\(\s*[\"\']?([^\"\')]+)', css.read_text()):
         if not urlsplit(ref).scheme and not (css.parent / ref).is_file():

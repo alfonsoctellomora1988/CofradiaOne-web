@@ -65,3 +65,9 @@ header #links a[aria-current="location"]:not(.btn)::after{background:#ebb753;box
 .detail-page .detail-return a::before{content:"";width:8px;height:8px;border-left:2px solid #a87d33;border-bottom:2px solid #a87d33;transform:rotate(45deg);flex:0 0 8px;margin-left:4px}
 .detail-page .detail-return a:hover{color:#98702c}
 .detail-page .detail-return a:focus-visible{outline:2px solid #a87d33;outline-offset:3px}
+
+/* Documentos reales de la demostración, sin simular un dispositivo. */
+.detail-page .screen-detail-document{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(20px,4vw,45px);align-items:center}
+.detail-page .detail-document{width:100%;max-width:420px;justify-self:center}
+.detail-page .capture-paper{width:100%;background:#fff;border:1px solid #dfd1bd;border-radius:3px;padding:0}
+@media(max-width:700px){.detail-page .screen-detail-document{grid-template-columns:minmax(0,1fr)}.detail-page .detail-document{max-width:360px}}
