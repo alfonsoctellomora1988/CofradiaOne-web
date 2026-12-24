@@ -97,15 +97,15 @@ for name in sorted(details):
         errors.append(f'Missing active catalog navigation: {name}')
     if html.count('class="screen-explanation"') != html.count('class="detail-figure '):
         errors.append(f'Each screenshot needs an explanation: {name}')
-    if 'class="detail-practice" aria-labelledby="caso-practico"' not in html:
+    if 'class="detail-practice"' not in html:
         errors.append(f'Missing practical example: {name}')
     capabilities = re.findall(r'<section class="detail-capabilities">.*?</section>', html, re.S)
     if len(capabilities) != 1 or capabilities[0].count('<article>') != 6:
         errors.append(f'Expected six explained capabilities: {name}')
-    if '<h2 id="caso-practico">Caso práctico</h2>' not in html or 'class="related-context"' not in html:
+    if '<h3>Un caso práctico</h3>' not in html or 'class="related-context"' not in html:
         errors.append(f'Missing expanded workflow or module context: {name}')
-    if html.index('class="detail-practice"') > html.index('class="detail-gallery"'):
-        errors.append(f'Practical case must be visible before the screenshots: {name}')
+    if html.index('class="detail-practice"') < html.index('class="detail-gallery"'):
+        errors.append(f'Practical case must follow the screenshots: {name}')
     back = re.search(r'<a class="detail-back" href="([^"]+)">', html)
     return_link = re.search(r'<nav class="detail-return"[^>]*><a href="([^"]+)">Volver a todas las funcionalidades</a></nav>', html)
     if not back or not return_link or back.group(1) != return_link.group(1):
