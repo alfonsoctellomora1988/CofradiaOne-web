@@ -127,8 +127,8 @@ for name in {'index.html', 'solucion.html', 'funcionalidades.html'} | details:
         errors.append(f'Missing visual zoom cue: {name}')
 if not details.issubset(set(pages['funcionalidades.html'].links)):
     errors.append('Detail page missing from catalog navigation')
-if len(list((ROOT / 'assets/capturas').glob('*.png'))) != 74 or len(list((ROOT / 'assets/capturas').glob('*.webp'))) != 2:
-    errors.append('Expected 74 current PNG captures and two document previews')
+if len(list((ROOT / 'assets/capturas').glob('*.png'))) != 0 or len(list((ROOT / 'assets/capturas').glob('*.webp'))) != 76:
+    errors.append('Expected 76 WebP captures and no PNG captures')
 for css in (ROOT / 'assets').glob('*.css'):
     for ref in re.findall(r'url\(\s*[\"\']?([^\"\')]+)', css.read_text()):
         if not urlsplit(ref).scheme and not (css.parent / ref).is_file():
