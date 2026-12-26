@@ -6,7 +6,7 @@ from datetime import datetime
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-PAGES = ["index", "solucion", "funcionalidades", "nosotros", "recursos", "contacto"]
+PAGES = ["index", "solucion", "funcionalidades", "nosotros", "recursos", "contacto", "planes", "legal"] + [p.stem for p in sorted(Path(__file__).resolve().parents[1].glob("funcionalidad-*.html"))]
 SIZES = [(375,667),(390,844),(412,915),(768,1024),(1024,768),(1366,768),(1920,1080)]
 def main():
     parser = argparse.ArgumentParser()

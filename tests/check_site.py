@@ -29,7 +29,7 @@ parser.add_argument('--release', action='store_true')
 args = parser.parse_args()
 errors = []
 pages = {}
-for name in ('index.html','solucion.html','funcionalidades.html','planes.html','recursos.html','contacto.html','legal.html','nosotros.html'):
+for name in ('index.html','solucion.html','funcionalidades.html','planes.html','recursos.html','contacto.html','legal.html','nosotros.html', *(p.name for p in sorted(ROOT.glob('funcionalidad-*.html')))):
     path = ROOT / name
     if not path.is_file():
         errors.append('Missing page: ' + name)
@@ -57,7 +57,10 @@ for name, page in pages.items():
         if u.scheme or u.netloc:
             continue
         target = u.path.lstrip('/') or name
-        if target not in pages:
+        if target.startswith('assets/capturas/') and target.endswith('.webp'):
+            if not (ROOT / target).is_file():
+                errors.append('Missing capture: ' + href)
+        elif target not in pages:
             errors.append('Missing page: ' + href)
         elif u.fragment and u.fragment not in pages[target].ids:
             errors.append('Missing anchor: ' + href)
@@ -69,6 +72,68 @@ for asset in assets:
             print('PENDING:', asset)
         else:
             errors.append('Missing asset: ' + asset)
+# CSS background references and catalog navigation are also local resources.
+import re
+# All corporate pages close with the approved support band just before the footer.
+support_pattern = r'<section class="support-band">.*?</section>'
+reference = re.search(support_pattern, (ROOT / 'funcionalidades.html').read_text(), re.S).group()
+for name in pages:
+    html = (ROOT / name).read_text()
+    if re.findall(support_pattern, html, re.S) != [reference]:
+        errors.append(f'Missing, duplicate or inconsistent support band: {name}')
+    if not re.search(support_pattern + r'\s*</main>\s*<footer class="corporate-footer"', html, re.S):
+        errors.append(f'Support band must immediately precede footer: {name}')
+details = {name for name in pages if name.startswith('funcionalidad-')}
+if len(details) != 17:
+    errors.append(f'Expected 17 detail pages, got {len(details)}')
+# Every detailed screen must have an adjacent explanation, and the parent
+# catalog must remain selected in the shared navigation.
+detail_css = (ROOT / 'assets/detalles.css').read_text()
+if 'a[aria-current="location"]:not(.btn){color:#ebb753;font-weight:700}' not in detail_css:
+    errors.append('Missing active catalog navigation style')
+for name in sorted(details):
+    html = (ROOT / name).read_text()
+    if 'href="funcionalidades.html" aria-current="location"' not in html:
+        errors.append(f'Missing active catalog navigation: {name}')
+    if html.count('class="screen-explanation"') != html.count('class="detail-figure '):
+        errors.append(f'Each screenshot needs an explanation: {name}')
+    if 'class="detail-practice"' not in html:
+        errors.append(f'Missing practical example: {name}')
+    capabilities = re.findall(r'<section class="detail-capabilities">.*?</section>', html, re.S)
+    if len(capabilities) != 1 or capabilities[0].count('<article>') != 6:
+        errors.append(f'Expected six explained capabilities: {name}')
+    if '<h3>Un caso práctico</h3>' not in html or 'class="related-context"' not in html:
+        errors.append(f'Missing expanded workflow or module context: {name}')
+    if html.index('class="detail-practice"') < html.index('class="detail-gallery"'):
+        errors.append(f'Practical case must follow the screenshots: {name}')
+    back = re.search(r'<a class="detail-back" href="([^"]+)">', html)
+    return_link = re.search(r'<nav class="detail-return"[^>]*><a href="([^"]+)">Volver a todas las funcionalidades</a></nav>', html)
+    if not back or not return_link or back.group(1) != return_link.group(1):
+        errors.append(f'Missing independent catalog return link: {name}')
+    related = re.search(r'<nav class="detail-links"[^>]*>.*?</nav>', html, re.S)
+    if not related or 'href="funcionalidades.html"' in related.group():
+        errors.append(f'Catalog return should not be a related feature: {name}')
+
+
+# The complete capture catalog remains reachable through the dedicated pages.
+all_captures = {f'assets/capturas/{p.name}' for p in (ROOT / 'assets/capturas').glob('*.webp')}
+detail_capture_links = {link for name in details for link in pages[name].links if link.startswith('assets/capturas/')}
+if not all_captures.issubset(detail_capture_links):
+    errors.append('Capture missing from detail pages')
+for name in {'index.html', 'solucion.html', 'funcionalidades.html'} | details:
+    html = (ROOT / name).read_text()
+    if 'class="capture-links"' in html:
+        errors.append(f'Redundant capture links: {name}')
+    if html.count('class="capture-screen ') != html.count('class="capture-zoom"'):
+        errors.append(f'Missing visual zoom cue: {name}')
+if not details.issubset(set(pages['funcionalidades.html'].links)):
+    errors.append('Detail page missing from catalog navigation')
+if len(list((ROOT / 'assets/capturas').glob('*.webp'))) != 67:
+    errors.append('Expected 67 real demo captures and document previews')
+for css in (ROOT / 'assets').glob('*.css'):
+    for ref in re.findall(r'url\(\s*[\"\']?([^\"\')]+)', css.read_text()):
+        if not urlsplit(ref).scheme and not (css.parent / ref).is_file():
+            errors.append(f'Missing CSS resource: {css.name}: {ref}')
 for error in errors:
     print('FAIL:', error)
 if not errors:

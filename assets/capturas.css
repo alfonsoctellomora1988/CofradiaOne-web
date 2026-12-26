@@ -1,0 +1,21 @@
+/* Capturas reales de la demo, sin recortes de la interfaz. */
+.capture-showcase{margin:0;min-width:0;padding:0!important;align-self:center;max-width:100%}
+.capture-layout{display:flex;align-items:flex-end;justify-content:center;gap:12px;padding:8px 0 0;min-width:0}
+.capture-screen{position:relative;display:block;min-width:0;overflow:hidden;background:#272327;border:1px solid #49424a;box-shadow:0 10px 24px #35061022;text-decoration:none}
+.capture-screen:focus-visible{outline:3px solid #a87d33;outline-offset:3px}
+.capture-screen img{display:block;width:100%;height:auto;background:#fff}
+.capture-desktop{width:100%;border-radius:11px;padding:7px 7px 15px}
+.capture-phone{width:min(42%,210px);border-radius:18px;padding:5px}
+.capture-phone img{border-radius:12px}
+.capture-pair .capture-desktop{flex:1}
+.capture-pair .capture-phone{width:25%;flex:0 0 25%}
+.capture-single-phone .capture-phone{width:min(48%,250px)}
+.capture-showcase figcaption{font-size:.84rem;text-align:center;margin:15px 0 0;color:inherit;opacity:.85}
+@media(max-width:540px){.capture-layout{gap:7px}.capture-desktop{padding:4px 4px 9px;border-radius:7px}.capture-phone{padding:3px;border-radius:10px}.capture-phone img{border-radius:7px}.capture-showcase figcaption{font-size:.78rem}.capture-pair .capture-phone{flex-basis:28%;width:28%}}
+
+/* Indicador de ampliación: no modifica los píxeles de la captura. */
+.capture-zoom{position:absolute;inset:10px 10px auto auto;width:32px;height:32px;border-radius:50%;background:#fffaf4;color:#531020;box-shadow:0 2px 9px #35061038;display:grid;place-items:center;pointer-events:none}
+.capture-zoom::before{content:"";position:absolute;width:11px;height:11px;border:2px solid currentColor;border-radius:50%;left:8px;top:7px}
+.capture-zoom::after{content:"";position:absolute;width:8px;height:2px;border-radius:2px;background:currentColor;left:19px;top:20px;transform:rotate(45deg);transform-origin:left center}
+.capture-screen:hover .capture-zoom,.capture-screen:focus-visible .capture-zoom{background:#ebb753;color:#350610}
+@media(max-width:540px){.capture-zoom{inset:5px 5px auto auto;width:28px;height:28px}.capture-zoom::before{left:6px;top:5px}.capture-zoom::after{left:17px;top:18px}}
