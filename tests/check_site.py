@@ -57,7 +57,7 @@ for name, page in pages.items():
         if u.scheme or u.netloc:
             continue
         target = u.path.lstrip('/') or name
-        if target.startswith('assets/capturas/') and target.endswith('.webp'):
+        if target.startswith('assets/capturas/') and target.endswith(('.webp', '.png')):
             if not (ROOT / target).is_file():
                 errors.append('Missing capture: ' + href)
         elif target not in pages:
@@ -84,8 +84,8 @@ for name in pages:
     if not re.search(support_pattern + r'\s*</main>\s*<footer class="corporate-footer"', html, re.S):
         errors.append(f'Support band must immediately precede footer: {name}')
 details = {name for name in pages if name.startswith('funcionalidad-')}
-if len(details) != 17:
-    errors.append(f'Expected 17 detail pages, got {len(details)}')
+if len(details) != 19:
+    errors.append(f'Expected 19 detail pages, got {len(details)}')
 # Every detailed screen must have an adjacent explanation, and the parent
 # catalog must remain selected in the shared navigation.
 detail_css = (ROOT / 'assets/detalles.css').read_text()
@@ -97,15 +97,13 @@ for name in sorted(details):
         errors.append(f'Missing active catalog navigation: {name}')
     if html.count('class="screen-explanation"') != html.count('class="detail-figure '):
         errors.append(f'Each screenshot needs an explanation: {name}')
-    if 'class="detail-practice"' not in html:
-        errors.append(f'Missing practical example: {name}')
+    if 'class="detail-practice"' in html or '<h3>Un caso práctico</h3>' in html:
+        errors.append(f'Unexpected practical example: {name}')
     capabilities = re.findall(r'<section class="detail-capabilities">.*?</section>', html, re.S)
     if len(capabilities) != 1 or capabilities[0].count('<article>') != 6:
         errors.append(f'Expected six explained capabilities: {name}')
-    if '<h3>Un caso práctico</h3>' not in html or 'class="related-context"' not in html:
+    if 'class="related-context"' not in html:
         errors.append(f'Missing expanded workflow or module context: {name}')
-    if html.index('class="detail-practice"') < html.index('class="detail-gallery"'):
-        errors.append(f'Practical case must follow the screenshots: {name}')
     back = re.search(r'<a class="detail-back" href="([^"]+)">', html)
     return_link = re.search(r'<nav class="detail-return"[^>]*><a href="([^"]+)">Volver a todas las funcionalidades</a></nav>', html)
     if not back or not return_link or back.group(1) != return_link.group(1):
@@ -116,7 +114,7 @@ for name in sorted(details):
 
 
 # The complete capture catalog remains reachable through the dedicated pages.
-all_captures = {f'assets/capturas/{p.name}' for p in (ROOT / 'assets/capturas').glob('*.webp')}
+all_captures = {f'assets/capturas/{p.name}' for p in (ROOT / 'assets/capturas').iterdir() if p.suffix in ('.png', '.webp')}
 detail_capture_links = {link for name in details for link in pages[name].links if link.startswith('assets/capturas/')}
 if not all_captures.issubset(detail_capture_links):
     errors.append('Capture missing from detail pages')
@@ -128,8 +126,8 @@ for name in {'index.html', 'solucion.html', 'funcionalidades.html'} | details:
         errors.append(f'Missing visual zoom cue: {name}')
 if not details.issubset(set(pages['funcionalidades.html'].links)):
     errors.append('Detail page missing from catalog navigation')
-if len(list((ROOT / 'assets/capturas').glob('*.webp'))) != 67:
-    errors.append('Expected 67 real demo captures and document previews')
+if len(list((ROOT / 'assets/capturas').glob('*.png'))) != 74 or len(list((ROOT / 'assets/capturas').glob('*.webp'))) != 2:
+    errors.append('Expected 74 current PNG captures and two document previews')
 for css in (ROOT / 'assets').glob('*.css'):
     for ref in re.findall(r'url\(\s*[\"\']?([^\"\')]+)', css.read_text()):
         if not urlsplit(ref).scheme and not (css.parent / ref).is_file():
