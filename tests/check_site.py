@@ -95,8 +95,9 @@ for name in sorted(details):
     html = (ROOT / name).read_text()
     if 'href="funcionalidades.html" aria-current="location"' not in html:
         errors.append(f'Missing active catalog navigation: {name}')
-    if html.count('class="screen-explanation"') != html.count('class="detail-figure '):
-        errors.append(f'Each screenshot needs an explanation: {name}')
+    screen_blocks = re.findall(r'<article class="screen-detail [^"]+">.*?</article>', html, re.S)
+    if not screen_blocks or any(block.count('class="screen-explanation"') != 1 or block.count('class="detail-figure ') < 1 for block in screen_blocks) or sum(block.count('class="detail-figure ') for block in screen_blocks) != html.count('class="detail-figure '):
+        errors.append(f'Each screenshot must belong to an explained functional block: {name}')
     if 'class="detail-practice"' in html or '<h3>Un caso práctico</h3>' in html:
         errors.append(f'Unexpected practical example: {name}')
     capabilities = re.findall(r'<section class="detail-capabilities">.*?</section>', html, re.S)
