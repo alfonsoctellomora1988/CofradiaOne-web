@@ -69,3 +69,15 @@ header #links a[aria-current="location"]:not(.btn)::after{background:#ebb753;box
 @media(max-width:700px){.detail-page .screen-detail-document{grid-template-columns:minmax(0,1fr)}.detail-page .detail-document{max-width:360px}}
 
 .detail-page .screen-composition{display:grid;gap:24px;min-width:0;align-items:center}.detail-page .screen-composition-mixed{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}.detail-page .composition-desktops{display:grid;gap:24px;min-width:0}.detail-page .composition-phones{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:20px;min-width:0}.detail-page .composition-phones .detail-phone{flex:0 1 210px;width:100%;max-width:210px}.detail-page .screen-composition-mixed .composition-phones .detail-phone{flex-basis:100%}.detail-page .composition-desktops .detail-figure{width:100%}@media(max-width:700px){.detail-page .screen-composition-mixed{grid-template-columns:minmax(0,1fr)}.detail-page .composition-phones .detail-phone{flex-basis:min(210px,100%)}}
+
+/* Composiciones equilibradas: evitar columnas de móviles apilados junto al PC. */
+.detail-page .screen-composition-mixed{align-items:start;grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.detail-page .screen-composition-mixed:has(.composition-phones > figure:nth-child(2)){grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.detail-page .screen-composition-mixed .composition-phones{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
+.detail-page .screen-composition-mixed .composition-phones:has(>figure:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.detail-page .screen-composition-mixed .composition-phones .detail-phone{width:100%;max-width:210px;justify-self:center}
+.detail-page .screen-composition-mixed:has(.composition-phones > figure:nth-child(3)),.detail-page .screen-composition-mixed:has(.composition-desktops > figure:nth-child(2)){grid-template-columns:minmax(0,1fr)}
+.detail-page .screen-composition-mixed:has(.composition-phones > figure:nth-child(3)) .composition-phones{grid-template-columns:repeat(3,minmax(0,210px));justify-content:center}
+.detail-page .screen-composition-mixed:has(.composition-desktops > figure:nth-child(2)) .composition-phones{display:flex;flex-wrap:wrap;justify-content:center}.detail-page .screen-composition-mixed:has(.composition-desktops > figure:nth-child(2)) .composition-phones .detail-phone{flex:0 1 210px}
+@media(max-width:850px){.detail-page .screen-composition-mixed,.detail-page .screen-composition-mixed:has(.composition-phones > figure:nth-child(2)){grid-template-columns:minmax(0,1fr)}.detail-page .screen-composition-mixed .composition-phones{grid-template-columns:minmax(0,210px);justify-content:center}.detail-page .screen-composition-mixed .composition-phones:has(>figure:nth-child(2)){grid-template-columns:repeat(2,minmax(0,210px))}}
+@media(max-width:420px){.detail-page .screen-composition-mixed:has(.composition-phones > figure:nth-child(3)) .composition-phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
