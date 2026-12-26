@@ -133,6 +133,16 @@ for css in (ROOT / 'assets').glob('*.css'):
     for ref in re.findall(r'url\(\s*[\"\']?([^\"\')]+)', css.read_text()):
         if not urlsplit(ref).scheme and not (css.parent / ref).is_file():
             errors.append(f'Missing CSS resource: {css.name}: {ref}')
+# El formulario nace cerrado: solo lo abre el Panel, y la página no lleva claves ni escribe HTML recibido.
+contact = (ROOT / 'contacto.html').read_text()
+form = re.search(r'<form class="contact-form" id="demo-form" method="post">.*?</form>', contact, re.S)
+if not form or '<fieldset disabled>' not in form.group() or not re.search(r'<button[^>]*type="submit" disabled>', form.group()):
+    errors.append('Contact form must be disabled in the HTML')
+if 'challenges.cloudflare.com' in contact:
+    errors.append('Turnstile must only load when the form is open')
+script = (ROOT / 'assets/contacto.js').read_text()
+if re.search(r'innerHTML|insertAdjacentHTML|localStorage|sessionStorage|document\.cookie|[a-f0-9]{32}', script) or 'answer?.abierto !== true' not in script:
+    errors.append('Contact script must fail closed, keep nothing and carry no keys')
 for error in errors:
     print('FAIL:', error)
 if not errors:

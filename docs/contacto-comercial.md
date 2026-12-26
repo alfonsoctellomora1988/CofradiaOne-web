@@ -1,17 +1,37 @@
 # WEB-COM-01 — Solicitudes comerciales
 
-Propuesta pendiente de validación con Panel 6.17. No habilitar el formulario hasta disponer de receptor real y aviso de privacidad aprobado.
+Formulario de `contacto.html` conectado con el Panel Central. **Cerrado al público** hasta aprobar la información de privacidad y completar las pruebas de integración en el servidor.
 
-## Flujo
-POST /api/v1/solicitudes-comerciales mediante proxy de misma procedencia. El Panel valida y registra la solicitud; devuelve 201 y referencia pública opaca. No crear instalaciones, contratos ni usuarios automáticamente. El catálogo publicado es la referencia comercial; cualquier presupuesto conserva sus condiciones acordadas.
+## Cómo funciona
 
-## Datos mínimos
-Nombre, corporación, email, localidad opcional, motivo enumerado, tramo de hermanos opcional y mensaje opcional. No solicitar censos ni datos de hermanos. Validar longitudes, formato y enumeraciones en servidor. Aviso de privacidad accesible antes del envío; no confundir información de privacidad con consentimiento comercial.
+1. En el HTML el formulario está deshabilitado. `assets/contacto.js` pregunta `GET /api/v1/solicitudes-comerciales`.
+2. Solo si el Panel responde `{"abierto": true, …}` se carga Turnstile, se muestra la información de privacidad aprobada y se habilitan los campos. Sin respuesta, con cualquier error o sin JavaScript, la página se queda como estaba.
+3. Al enviar, `POST` a la misma ruta. La web solo confirma cuando el Panel devuelve la referencia, que se da con la solicitud ya guardada.
+4. Si no hay confirmación, se avisa y se puede repetir: el reintento lleva la misma clave y no se duplica.
 
-## Controles
-HTTPS, límite de tamaño, rate limit, protección antispam, validación de origen y configuración de proxy, idempotencia de reintentos, registro sin contenido personal innecesario, permisos de acceso y política de conservación aprobada. No incluir secretos en JavaScript. No mostrar éxito sin confirmación del servidor.
+La web no conoce la base de datos del Panel ni ninguna clave suya. nginx añade la clave privada y la dirección de quien visita: `deploy/nginx-contacto.conf.example`.
 
-## QA
-COM01 envío válido y referencia; COM02 campos inválidos; COM03 abuso y spam; COM04 fallo de red sin falso éxito; COM05 reintento sin duplicado; COM06 acceso restringido en Panel; COM07 privacidad y conservación; COM08 trazabilidad comercial sin alta automática.
+Contrato completo de la API: `redesign/docs/API_SOLICITUDES_COMERCIALES.md` del Panel, rama `feature/gestion-comercial-6-17`.
 
-Bloqueantes: receptor, responsable del tratamiento, base jurídica, información legal, retención, pruebas E2E y autorización de publicación.
+## Datos que se piden
+
+Motivo, nombre, hermandad y correo son obligatorios; localidad, teléfono, número aproximado de hermanos y mensaje, opcionales. No se piden censos ni datos de hermanos. La casilla confirma que se ha leído la información de privacidad; no es un consentimiento para enviar publicidad.
+
+## Pruebas
+
+| Caso | Resultado el 26/12/2026 |
+|---|---|
+| COM01 envío válido y referencia | PASS, en navegador contra un Panel local |
+| COM02 campos no válidos | PASS: se marca el campo, con su texto, y recibe el foco |
+| COM03 abuso y spam | PASS en el Panel, con un servicio Turnstile de prueba |
+| COM04 fallo de red sin falso éxito | PASS en navegador |
+| COM05 reintento sin duplicado | PASS: doble clic, y el mismo envío repetido |
+| COM06 acceso restringido en el Panel | PASS en el Panel |
+| COM07 privacidad y conservación | Mecanismo probado; **el texto y los plazos están sin aprobar** |
+| COM08 sin alta automática | PASS en el Panel |
+
+Sin probar: nginx del servidor, el widget real de `cofradiaone.es`, Safari, Firefox y lectores de pantalla.
+
+## Antes de abrirlo
+
+Titular y texto de privacidad aprobados, plazo de conservación, destinatario de los avisos, widget de Turnstile para `cofradiaone.es`, claves instaladas y prueba completa en el servidor. Al abrirlo hay que revisar también las frases «en preparación» de la página: el script oculta solo la del formulario.

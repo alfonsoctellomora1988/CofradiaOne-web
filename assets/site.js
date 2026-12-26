@@ -8,7 +8,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.con
 document.addEventListener('click',e=>{if(!e.target.closest('.nav'))closeMenu();});
 mobile.addEventListener('change',closeMenu);
 
-// La maqueta no debe transmitir información, ni siquiera mediante envío implícito.
+// El formulario nunca se envía por su cuenta: si está abierto, lo hace contacto.js.
 document.querySelector('#demo-form')?.addEventListener('submit',e=>e.preventDefault());
 
 /* Entrada editorial de bloques al llegar al viewport; nunca ocultar contenido

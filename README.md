@@ -11,7 +11,7 @@ Ejecutar `python3 -m http.server 8000` desde la raíz y abrir http://localhost:8
 - Recursos gráficos originales y logotipos incorporados; se utiliza assets/hero-editorial.webp.
 - Revisión de diciembre: 74 capturas PNG de la versión 6.17.3 (commit 8a531e1) y dos vistas de documentos preexistentes. 19 páginas de detalle, incluidas Compras y proveedores y Artículos, ventas y caja de eventos. Se añaden tareas, ejercicios, conciliación y arqueo; se retiran los casos prácticos. Capturas ampliables en nueva pestaña; carga diferida.
 - Aprobar precios, textos legales y tratamiento de datos.
-- Habilitar contacto y demo con validación en servidor y protección antiabuso.
+- Abrir el formulario de contacto: está conectado con el Panel y probado en local, pero cerrado hasta aprobar la privacidad. Ver `docs/contacto-comercial.md`.
 - Certificar navegación, accesibilidad y diseño responsive.
 - Configurar Nginx y HTTPS. No desplegado todavía.
 
