@@ -2,7 +2,7 @@
 
 El Panel Central es la única fuente de planes y precios. La web no lleva ninguno: los pide al abrir la página.
 
-**Estado (27/12/2026): desarrollado y probado en local. Sin publicar.** Faltan precios, textos y condiciones aprobados, y autorizar el despliegue.
+**Estado (27/12/2026): desarrollado y probado en local. Sin publicar.** Los nombres, los precios y las cuatro tarjetas están aprobados por el titular. Falta autorizar el despliegue.
 
 ## Cómo funciona
 
@@ -11,8 +11,9 @@ El Panel Central es la única fuente de planes y precios. La web no lleva ningun
 3. Con planes: tarjetas, comparativa y servicios adicionales. Todo entra como texto.
 4. El selector mensual/anual solo sale si todos los planes con precio tienen las dos modalidades. No se calculan ahorros.
 5. Cada botón lleva a `contacto.html?plan=…&modalidad=…&motivo=contratacion#contacto`. El plan se puede cambiar o quitar, y el Panel lo vuelve a comprobar. El formulario sigue cerrado.
+6. El plan gratuito trae `gratis_hasta`: su tarjeta dice «Sin coste» y hasta cuántos hermanos llega. En la comparativa comparte columna con el plan de pago que tenga las mismas funciones («Gratis y Esencial»).
 
-Contrato versión 2, completo: `redesign/docs/API_CATALOGO_COMERCIAL.md` del Panel, rama `feature/planes-comerciales-6-17`. La versión 1 era una propuesta que nunca se publicó: no podía llevar dos precios por plan ni un plan sin precio.
+Contrato versión 2, completo: `redesign/docs/API_CATALOGO_COMERCIAL.md` del Panel, rama `feature/plan-gratis-6-17`. La versión 1 era una propuesta que nunca se publicó: no podía llevar dos precios por plan ni un plan sin precio.
 
 ## Diseño
 

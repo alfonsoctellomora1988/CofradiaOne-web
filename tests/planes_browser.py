@@ -48,8 +48,8 @@ def main():
         # --- Publicado ---
         page = open_page()
         cards = page.locator('.plan-card')
-        check(cards.count() == 3 and page.locator('.plan-card h3').all_inner_texts() == ['Base', 'Pro', 'Integral'], 'los planes publicados, en su orden')
-        check(page.locator('.is-featured.plan-card h3').all_inner_texts() == ['Pro'] and page.locator('.is-featured.plan-card').evaluate('e => getComputedStyle(e).borderTopColor') == 'rgb(185, 134, 25)', 'el destacado, en dorado corporativo')
+        check(cards.count() == 4 and page.locator('.plan-card h3').all_inner_texts() == ['Gratis', 'Esencial', 'Plus', 'Integral'], 'los planes publicados, en su orden')
+        check(page.locator('.is-featured.plan-card h3').all_inner_texts() == ['Plus'] and page.locator('.is-featured.plan-card').evaluate('e => getComputedStyle(e).borderTopColor') == 'rgb(185, 134, 25)', 'el destacado, en dorado corporativo')
         tops = lambda selector: {round(b) for b in page.locator(selector).evaluate_all('l => l.map(e => e.getBoundingClientRect().top)')}
         check(len(tops('.plan-price')) == 1 and len(tops('.plan-action .btn')) == 1, 'precios y botones a la misma altura')
         check(not page.locator('#catalogo-estado').is_visible() and not page.locator('#catalogo-consulta').is_visible(), 'sin avisos sobrantes')
@@ -60,19 +60,24 @@ def main():
 
         # --- Mensual y anual ---
         prices = lambda: [t.replace('\xa0', ' ') for t in page.locator('.plan-price').all_inner_texts()]
-        check(prices()[0].startswith('1,11 €') and 'al mes' in prices()[0], 'precio mensual con su periodicidad')
+        check(prices()[1].startswith('1,11 €') and 'al mes' in prices()[1], 'precio mensual con su periodicidad')
         page.locator('.plan-period input').first.focus()
         page.keyboard.press('ArrowRight')
-        check(prices()[0].startswith('11,11 €') and 'al año' in prices()[0] and 'modalidad=anual' in page.locator('.plan-action .btn').first.get_attribute('href'), 'cambia a anual con el teclado, precio y botón')
-        one = variant(lambda d: d['planes'][0]['precios'].pop())
+        check(prices()[1].startswith('11,11 €') and 'al año' in prices()[1] and 'modalidad=anual' in page.locator('.plan-action .btn').nth(1).get_attribute('href'), 'cambia a anual con el teclado, precio y botón')
+        free = cards.first
+        check(prices()[0] == 'Sin coste' and 'Hasta 100 hermanos' in free.locator('.plan-price-box').inner_text() and '€' not in free.inner_text() and 'modalidad' not in free.locator('.btn').get_attribute('href'), 'el gratuito: sin coste, con su tope y sin forma de pago, también al cambiar a anual')
+        check(cards.locator('.plan-base').all_inner_texts() == ['El plan Esencial, en pequeño:', 'Hermanos sin límite, con:', 'Todo lo del plan Esencial, y además:', 'Todo lo del plan Plus, y además:'], 'cada lista con su encabezado')
+        one = variant(lambda d: d['planes'][1]['precios'].pop())
         other = open_page(answer=one)
-        check(other.locator('.plan-period').count() == 0 and other.locator('.plan-price').count() == 3 and 'o 22,22' in other.locator('.is-featured .plan-price-box').inner_text().replace('\xa0', ' '), 'si no todos tienen las dos, no hay selector')
-        none = open_page(answer=variant(lambda d: [p.update(precios=[], impuestos='') for p in d['planes']]))
-        check(none.locator('.plan-price').count() == 0 and none.locator('.plan-price-none').count() == 3 and '€' not in none.locator('#planes').inner_text(), 'sin precio publicado no se inventa ninguno')
+        check(other.locator('.plan-period').count() == 0 and other.locator('.plan-price').count() == 4 and 'o 22,22' in other.locator('.is-featured .plan-price-box').inner_text().replace('\xa0', ' '), 'si no todos tienen las dos, no hay selector')
+        none = open_page(answer=variant(lambda d: [p.update(precios=[], impuestos='', gratis_hasta=None) for p in d['planes']]))
+        check(none.locator('.plan-price').count() == 0 and none.locator('.plan-price-none').count() == 4 and '€' not in none.locator('#planes').inner_text(), 'sin precio publicado no se inventa ninguno')
 
         # --- Comparativa ---
         table = page.get_by_role('table', name='Funciones incluidas en cada plan')
-        check(table.count() == 1 and table.get_by_role('columnheader').all_inner_texts() == ['Función', 'Base', 'Pro', 'Integral'], 'comparativa con sus columnas')
+        check(table.count() == 1 and table.get_by_role('columnheader').all_inner_texts() == ['Función', 'Gratis y Esencial', 'Plus', 'Integral'], 'comparativa: el gratuito comparte columna con el plan que tiene las mismas funciones')
+        apart = open_page(answer=variant(lambda d: [f['planes'].remove('gratis') for f in d['grupos'][0]['funciones'][1:2]]))
+        check(apart.locator('.compare-table thead th').all_inner_texts() == ['Función', 'Gratis', 'Esencial', 'Plus', 'Integral'], 'y tiene la suya si no coinciden')
         row = table.get_by_role('row').filter(has_text='Cuotas por ejercicio')
         check([c.strip() for c in row.locator('.visually-hidden').all_text_contents()] == ['No incluida', 'Incluida', 'Incluida'], 'cada función dice en qué plan está, también al lector de pantalla')
         links = table.locator('a').evaluate_all('l => l.map(a => a.getAttribute("href"))')
@@ -80,7 +85,7 @@ def main():
         check(page.locator('.plan-services li').count() == 1, 'servicios adicionales')
 
         # --- Contacto ---
-        page.locator('.plan-action .btn').nth(1).click()
+        page.locator('.plan-action .btn').nth(2).click()
         page.wait_for_selector('#plan-elegido:not([hidden])', state='attached')
         check(not page.locator('#demo-form').is_visible() and '%2C%20pago%20anual' in page.locator('#enlace-correo').get_attribute('href'), 'con el formulario cerrado se ofrece el correo, con el plan en el asunto')
         chosen = lambda p: p.evaluate('() => { const f = document.querySelector("#demo-form").elements; return [f.motivo.value, f.plan.value, f.modalidad.value]; }')
@@ -91,7 +96,7 @@ def main():
         check(chosen(page)[1:] == ['', ''], 'se puede quitar')
         page.locator('[name=plan]').select_option('integral')
         check(page.locator('[name=modalidad] option').all_text_contents() == ['Sin decidir', 'Mensual', 'Anual'], 'y cambiar')
-        for query, expected in (('?plan=inventado&modalidad=anual&motivo=otro', ['', '', '']), ('?plan=pro&modalidad=semanal', ['', 'pro', '']), ('?plan=%3Cscript%3E', ['', '', ''])):
+        for query, expected in (('?plan=inventado&modalidad=anual&motivo=otro', ['', '', '']), ('?plan=pro&modalidad=semanal', ['', 'pro', '']), ('?plan=gratis&modalidad=mensual', ['', 'gratis', '']), ('?plan=%3Cscript%3E', ['', '', ''])):
             p = open_page('contacto.html' + query, ready='#plan-elegido:not([hidden])')
             check(chosen(p) == expected, 'dirección manipulada: ' + query)
             p.close()
@@ -101,12 +106,13 @@ def main():
         # --- Vacío, caído y respuestas malas ---
         empty = open_page(answer={'version': 2, 'vigente_desde': None, 'planes': [], 'grupos': [], 'servicios': []})
         check('Todavía no hay planes' in empty.locator('#catalogo-estado').inner_text() and empty.locator('#catalogo-consulta').is_visible() and not empty.locator('#comparativa').is_visible() and not empty.locator('#catalogo-especial').is_visible(), 'sin planes publicados lo dice y ofrece consultar')
-        plan = lambda change: variant(lambda d: change(d['planes'][0]))
+        plan = lambda change: variant(lambda d: change(d['planes'][1]))
         bad = {
             'caída': ('corte', 200, 'application/json'), 'error 503': (None, 503, 'application/json'), 'límite 429': (None, 429, 'application/json'), 'página de error': ('<h1>x</h1>', 200, 'text/html'), 'JSON roto': ('{', 200, 'application/json'),
             'nulo': ('null', 200, 'application/json'), 'versión anterior': (variant(lambda d: d.update(version=1)), 200, 'application/json'), 'versión futura': (variant(lambda d: d.update(version=3)), 200, 'application/json'),
             'precio negativo': (plan(lambda p: p['precios'][0].update(centimos=-1)), 200, 'application/json'), 'precio cero': (plan(lambda p: p['precios'][0].update(centimos=0)), 200, 'application/json'),
             'precio con decimales': (plan(lambda p: p['precios'][0].update(centimos=1.5)), 200, 'application/json'), 'precio en texto': (plan(lambda p: p['precios'][0].update(centimos='111')), 200, 'application/json'),
+            'gratuito con precio': (plan(lambda p: p.update(gratis_hasta=100)), 200, 'application/json'), 'tope imposible': (variant(lambda d: d['planes'][0].update(gratis_hasta=0)), 200, 'application/json'), 'sin decir si es gratuito': (plan(lambda p: p.pop('gratis_hasta')), 200, 'application/json'),
             'otra moneda': (plan(lambda p: p.update(moneda='USD')), 200, 'application/json'), 'otra periodicidad': (plan(lambda p: p['precios'][0].update(periodicidad='día')), 200, 'application/json'),
             'precio sin impuestos': (plan(lambda p: p.update(impuestos='')), 200, 'application/json'), 'sin nombre': (plan(lambda p: p.update(nombre=' ')), 200, 'application/json'), 'código repetido': (plan(lambda p: p.update(codigo='pro')), 200, 'application/json'),
             'dos destacados': (plan(lambda p: p.update(destacado=True)), 200, 'application/json'), 'enlace ajeno': (variant(lambda d: d['grupos'][0]['funciones'][0].update(enlace='https://evil.invalid/')), 200, 'application/json'),
@@ -119,7 +125,7 @@ def main():
             check(ok, 'no enseña nada dudoso: ' + label)
             p.close()
         evil = open_page(answer=plan(lambda p: p.update(nombre='<img src=x onerror=alert(1)>', resumen='<script>alert(1)</script>')))
-        check(evil.locator('.plan-card img, .plan-card script').count() == 0 and '<img src=x' in evil.locator('.plan-card h3').first.inner_text(), 'el texto recibido entra como texto')
+        check(evil.locator('.plan-card img, .plan-card script').count() == 0 and '<img src=x' in evil.locator('.plan-card h3').nth(1).inner_text(), 'el texto recibido entra como texto')
 
         # --- Sin JavaScript ---
         plain = browser.new_context(java_script_enabled=False)
