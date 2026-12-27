@@ -152,6 +152,12 @@ if re.search(r'innerHTML|insertAdjacentHTML|localStorage|sessionStorage|document
     errors.append('Catalog script must render text only and check the contract version')
 if not re.search(r'<div class="form-grid" id="plan-elegido" hidden>', form.group() if form else ''):
     errors.append('Chosen plan must stay hidden until the catalog answers')
+# Legal: los huecos del titular se rellenan al publicar, nunca en este repositorio, que es público.
+legal = (ROOT / 'legal.html').read_text()
+if args.release and 'class="pendiente"' in legal:
+    errors.append('Legal page still has pending data: ' + ', '.join(sorted(set(re.findall(r'class="pendiente">([^<]+)', legal)))))
+if not args.release and re.search(r'\b(?:\d{8}|[XYZ]\d{7})-?[A-Z]\b', legal):
+    errors.append('Legal page must not carry a tax ID in this public repository')
 for error in errors:
     print('FAIL:', error)
 if not errors:

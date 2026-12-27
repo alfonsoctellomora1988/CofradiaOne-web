@@ -1,6 +1,12 @@
-# Expediente legal de la web corporativa — borrador interno
+# Expediente legal de la web corporativa
 
-No publicar como aviso legal definitivo. Requiere aprobación del titular y revisión jurídica.
+**Textos aprobados por el titular el 27/12/2026**, para salir con el formulario cerrado. Están en `legal.html`. Sin publicar y sin revisión de un profesional.
+
+Antes de publicar hay que rellenar los huecos marcados (`class="pendiente"`): nombre, NIF y dirección del titular, fecha, y confirmar la ubicación del servidor y las transferencias. **Se rellenan en la copia que se instala, no en este repositorio, que es público.** `python3 tests/check_site.py --release` falla mientras quede alguno.
+
+Al abrir el formulario hay que cambiar Privacidad y Cookies: entra Turnstile, de Cloudflare.
+
+Lo que sigue es la lista de trabajo anterior.
 
 ## Datos pendientes de confirmar
 - Titular del servicio, forma jurídica, NIF, domicilio, contacto y datos registrales cuando procedan.

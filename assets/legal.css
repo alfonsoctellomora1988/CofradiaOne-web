@@ -1,0 +1,21 @@
+/* Textos legales: lectura larga, a la izquierda y con un ancho cómodo. */
+.legal-text{max-width:860px;text-align:left}
+.legal-index{display:flex;flex-wrap:wrap;gap:10px 28px;padding-bottom:18px;border-bottom:1px solid #dfd1bd}
+.legal-index a,.legal-text article a{color:#781027;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.legal-index a{padding:10px 0}
+.legal-text article{padding-top:36px;scroll-margin-top:110px}
+.legal-text article+article{margin-top:36px;border-top:1px solid #dfd1bd}
+.legal-text h2{text-align:left;margin:0 0 16px}
+.legal-text h3{margin:30px 0 10px;font-size:20px}
+.legal-text p,.legal-text li,.legal-text td,.legal-text th{line-height:1.65}
+.legal-text p{max-width:none;margin:0 0 12px}
+.inner-page .legal-text.section article p{text-align:left!important}
+.legal-text ul,.legal-text ol{margin:0 0 14px;padding-left:24px}
+.legal-text li{margin-bottom:6px}
+.legal-text table{width:100%;border-collapse:collapse;margin:0 0 16px;background:#fff}
+.legal-text th,.legal-text td{padding:12px 14px;border:1px solid #e8dfd5;text-align:left;vertical-align:top}
+.legal-text thead th{background:#f3ebdf}
+.legal-text tbody th{font-weight:400;width:50%}
+.legal-text .pendiente{background:#ffe08a;color:#3a2a00;padding:1px 4px}
+.legal-text .legal-version{margin-top:32px;color:#62545a}
+@media(max-width:650px){.legal-text th,.legal-text td{padding:10px}.legal-text h3{font-size:18px}}
