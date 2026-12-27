@@ -56,7 +56,7 @@ def main():
         check(page.locator('#catalogo-especial a').is_visible(), 'los trabajos especiales, en una línea para pedir presupuesto')
         check(page.locator('#links a[aria-current=page]').inner_text() == 'Planes' and page.locator('h1').inner_text() == 'Planes' and page.locator('.page-subtitle').inner_text() == 'Una solución para cada hermandad.', 'cabecera y menú')
         body = page.locator('main').inner_text().lower()
-        check(not any(word in body for word in ('más vendido', 'más popular', 'ahorra', 'descuento')), 'sin reclamos inventados')
+        check(not any(word in body for word in ('más vendido', 'más popular', 'descuento')), 'sin reclamos inventados')
 
         # --- Mensual y anual ---
         prices = lambda: [t.replace('\xa0', ' ') for t in page.locator('.plan-price').all_inner_texts()]
@@ -64,6 +64,11 @@ def main():
         page.locator('.plan-period input').first.focus()
         page.keyboard.press('ArrowRight')
         check(prices()[1].startswith('11,11 €') and 'al año' in prices()[1] and 'modalidad=anual' in page.locator('.plan-action .btn').nth(1).get_attribute('href'), 'cambia a anual con el teclado, precio y botón')
+        saving = lambda p: [x.replace('\xa0', ' ') for x in p.locator('.plan-saving').all_inner_texts()]
+        check(saving(page) == [f"Ahorras {(12 * p['precios'][0]['centimos'] - p['precios'][1]['centimos']) / 100:.2f} € al año".replace('.', ',') for p in GOOD['planes'][1:]], 'el ahorro anual es la diferencia exacta entre los dos precios')
+        dear = open_page(answer=variant(lambda d: d['planes'][1]['precios'][1].update(centimos=d['planes'][1]['precios'][0]['centimos'] * 12)))
+        dear.locator('.plan-period input').nth(1).check(force=True)
+        check(len(saving(dear)) == 2 and 'horras' not in dear.locator('.plan-card').nth(1).inner_text(), 'sin ahorro no se anuncia ninguno')
         free = cards.first
         check(prices()[0] == 'Sin coste' and 'Hasta 100 hermanos' in free.locator('.plan-price-box').inner_text() and '€' not in free.inner_text() and 'modalidad' not in free.locator('.btn').get_attribute('href'), 'el gratuito: sin coste, con su tope y sin forma de pago, también al cambiar a anual')
         check(cards.locator('.plan-base').all_inner_texts() == ['El plan Esencial, en pequeño:', 'Hermanos sin límite, con:', 'Todo lo del plan Esencial, y además:', 'Todo lo del plan Plus, y además:'], 'cada lista con su encabezado')

@@ -708,6 +708,7 @@ header .menu[aria-expanded="true"]::after{content:"";position:absolute;left:11px
 .planes-page .plan-price small{font-family:system-ui,sans-serif;font-size:15px;color:#62545a;white-space:nowrap}
 .planes-page .plan-price-none{font-family:Georgia,serif;font-size:21px;line-height:1.3;color:#350610}
 .planes-page .plan-note{margin-top:6px;font-size:14px;color:#62545a}
+.planes-page .plan-saving{margin-top:6px;font-size:14px;font-weight:700;color:#1f6b43}
 .planes-page .plan-action .btn{display:block;text-align:center}
 .planes-page .plan-base{font-weight:600;color:#531020;margin-bottom:10px}
 .planes-page .plan-features ul{list-style:none;margin:0;padding:0}

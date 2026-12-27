@@ -66,6 +66,13 @@
     box.append(make('div', 'plan-price', money(shown.centimos), ' ', make('small', '', PERIOD[shown.periodicidad])));
     const other = period ? null : p.precios.find(item => item !== shown);
     if (other) box.append(make('div', 'plan-note', 'o ' + money(other.centimos) + ' ' + PERIOD[other.periodicidad]));
+    /* Lo que se ahorra pagando al año: sale de los dos precios publicados y, si no hay ahorro, no se dice nada. */
+    const cents = name => p.precios.find(item => item.periodicidad === name)?.centimos;
+    const saving = period ? cents('mes') * 12 - cents('año') : 0;
+    if (saving > 0) {
+      box.append(period === 'año' ? make('div', 'plan-saving', 'Ahorras ' + money(saving) + ' al año')
+        : make('div', 'plan-note', 'Con pago anual ahorras ' + money(saving)));
+    }
     box.append(make('div', 'plan-note', p.impuestos));
     return box;
   };
