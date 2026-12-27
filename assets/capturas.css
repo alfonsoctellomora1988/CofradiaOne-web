@@ -19,3 +19,17 @@
 .capture-zoom::after{content:"";position:absolute;width:8px;height:2px;border-radius:2px;background:currentColor;left:19px;top:20px;transform:rotate(45deg);transform-origin:left center}
 .capture-screen:hover .capture-zoom,.capture-screen:focus-visible .capture-zoom{background:#ebb753;color:#350610}
 @media(max-width:540px){.capture-zoom{inset:5px 5px auto auto;width:28px;height:28px}.capture-zoom::before{left:6px;top:5px}.capture-zoom::after{left:17px;top:18px}}
+
+/* Captura ampliada, centrada en la pantalla. */
+.capture-open{overflow:hidden}
+.capture-dialog{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1d0308f2;overflow:hidden}
+.capture-dialog::backdrop{background:#1d0308}
+.capture-view{display:flex;width:100%;height:100%;padding:64px 24px 24px;box-sizing:border-box;overflow:auto;cursor:zoom-out}
+.capture-view img{display:block;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;background:#fff;cursor:zoom-in}
+.capture-dialog.is-real .capture-view img{max-width:none;max-height:none;flex:none;cursor:zoom-out}
+.capture-close{position:absolute;top:12px;right:16px;z-index:1;width:44px;height:44px;border:1px solid #ebb753;border-radius:50%;background:#350610;color:#fffaf4;cursor:pointer}
+.capture-close::before,.capture-close::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px 0 0 -9px;background:currentColor;transform:rotate(45deg)}
+.capture-close::after{transform:rotate(-45deg)}
+.capture-close:hover{background:#ebb753;color:#350610}
+.capture-close:focus-visible{outline:3px solid #ebb753;outline-offset:3px}
+@media(max-width:540px){.capture-view{padding:64px 10px 16px}}

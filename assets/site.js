@@ -89,3 +89,48 @@ document.querySelector('#demo-form')?.addEventListener('submit',e=>e.preventDefa
     });
   }
 })();
+
+/* Captura ampliada: centrada sobre la propia página. Otra pulsación la enseña a tamaño real.
+   Sin JavaScript, o con Cmd/Ctrl, el enlace sigue abriendo la imagen en otra pestaña. */
+(() => {
+  const captures = document.querySelectorAll('a.capture-screen');
+  if (!captures.length || !window.HTMLDialogElement) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'capture-dialog';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'capture-close';
+  close.setAttribute('aria-label', 'Cerrar');
+  const view = document.createElement('div');
+  view.className = 'capture-view';
+  dialog.append(close, view);
+  document.body.append(dialog);
+  const real = on => {
+    dialog.classList.toggle('is-real', on);
+    if (on) view.scrollTo((view.scrollWidth - view.clientWidth) / 2, 0);
+  };
+  for (const link of captures) {
+    link.setAttribute('aria-label', (link.getAttribute('aria-label') || 'Ampliar captura').replace(' (nueva pestaña)', ''));
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const image = new Image();
+      image.alt = link.querySelector('img')?.alt || '';
+      image.src = link.href;
+      image.addEventListener('click', () => real(!dialog.classList.contains('is-real')));
+      view.replaceChildren(image);
+      dialog.setAttribute('aria-label', image.alt || 'Captura ampliada');
+      real(false);
+      dialog.showModal();
+      document.documentElement.classList.add('capture-open');
+    });
+  }
+  close.addEventListener('click', () => dialog.close());
+  view.addEventListener('click', event => { if (event.target === view) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return; // Ya se ha abierto otra captura: no vaciarla.
+    document.documentElement.classList.remove('capture-open');
+    view.replaceChildren();
+  });
+})();
