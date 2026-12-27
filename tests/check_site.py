@@ -19,6 +19,9 @@ class Page(HTMLParser):
             self.ids.append(a['id'])
         if tag == 'a' and 'href' in a:
             self.links.append(a['href'])
+        if tag == 'img' and a.get('sizes', '').startswith('auto') and not (a.get('width') and a.get('height')):
+            # Con sizes=auto y sin medidas, Chrome deja la imagen en 150 px de alto y sale aplastada.
+            errors.append('Image without width and height: ' + a.get('src', '?'))
         if tag in ('img', 'script') and 'src' in a:
             self.assets.append(a['src'])
         if tag == 'link' and a.get('rel') in ('stylesheet', 'icon', 'apple-touch-icon', 'manifest'):
