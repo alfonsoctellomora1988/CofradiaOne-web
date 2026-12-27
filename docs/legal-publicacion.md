@@ -1,10 +1,10 @@
 # Expediente legal de la web corporativa
 
-**Textos aprobados por el titular el 27/12/2026**, para salir con el formulario cerrado. Están en `legal.html`. Sin publicar y sin revisión de un profesional.
+**Textos aprobados por el titular el 27/12/2026**, para salir con el formulario cerrado. Ese mismo día decidió salir con el **formulario abierto**: los cambios que eso exige en Privacidad y Cookies están en `legal.html`, **pendientes de su visto bueno**. Sin publicar y sin revisión de un profesional.
 
-Antes de publicar hay que rellenar los huecos marcados (`class="pendiente"`): nombre, NIF y dirección del titular, fecha, y confirmar la ubicación del servidor y las transferencias. **Se rellenan en la copia que se instala, no en este repositorio, que es público.** `python3 tests/check_site.py --release` falla mientras quede alguno.
+Antes de publicar hay que rellenar los huecos marcados (`class="pendiente"`): nombre, NIF y dirección del titular, fecha y plazo de las copias, y confirmar la ubicación del servidor, las copias en Backblaze y las transferencias. **Se rellenan en la copia que se instala, no en este repositorio, que es público.** `python3 tests/check_site.py --release` falla mientras quede alguno.
 
-Al abrir el formulario hay que cambiar Privacidad y Cookies: entra Turnstile, de Cloudflare.
+El widget de Turnstile tiene que ir **sin «pre-clearance»**: con ella dejaría una cookie (`cf_clearance`) y Cookies dice que no hay ninguna. Al probarlo en el servidor, comprobar que el navegador no guarda nada.
 
 Lo que sigue es la lista de trabajo anterior.
 
