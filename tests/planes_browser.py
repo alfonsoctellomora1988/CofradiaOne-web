@@ -53,6 +53,7 @@ def main():
         tops = lambda selector: {round(b) for b in page.locator(selector).evaluate_all('l => l.map(e => e.getBoundingClientRect().top)')}
         check(len(tops('.plan-price')) == 1 and len(tops('.plan-action .btn')) == 1, 'precios y botones a la misma altura')
         check(not page.locator('#catalogo-estado').is_visible() and not page.locator('#catalogo-consulta').is_visible(), 'sin avisos sobrantes')
+        check(page.locator('#catalogo-especial a').is_visible(), 'los trabajos especiales, en una línea para pedir presupuesto')
         check(page.locator('#links a[aria-current=page]').inner_text() == 'Planes' and page.locator('h1').inner_text() == 'Planes' and page.locator('.page-subtitle').inner_text() == 'Una solución para cada hermandad.', 'cabecera y menú')
         body = page.locator('main').inner_text().lower()
         check(not any(word in body for word in ('más vendido', 'más popular', 'ahorra', 'descuento')), 'sin reclamos inventados')
@@ -98,7 +99,7 @@ def main():
 
         # --- Vacío, caído y respuestas malas ---
         empty = open_page(answer={'version': 2, 'vigente_desde': None, 'planes': [], 'grupos': [], 'servicios': []})
-        check('Todavía no hay planes' in empty.locator('#catalogo-estado').inner_text() and empty.locator('#catalogo-consulta').is_visible() and not empty.locator('#comparativa').is_visible(), 'sin planes publicados lo dice y ofrece consultar')
+        check('Todavía no hay planes' in empty.locator('#catalogo-estado').inner_text() and empty.locator('#catalogo-consulta').is_visible() and not empty.locator('#comparativa').is_visible() and not empty.locator('#catalogo-especial').is_visible(), 'sin planes publicados lo dice y ofrece consultar')
         plan = lambda change: variant(lambda d: change(d['planes'][0]))
         bad = {
             'caída': ('corte', 200, 'application/json'), 'error 503': (None, 503, 'application/json'), 'límite 429': (None, 429, 'application/json'), 'página de error': ('<h1>x</h1>', 200, 'text/html'), 'JSON roto': ('{', 200, 'application/json'),

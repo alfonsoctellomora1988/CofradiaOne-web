@@ -6,7 +6,8 @@
   const action = document.getElementById('catalogo-consulta');
   const compare = document.getElementById('comparativa');
   const extras = document.getElementById('servicios-adicionales');
-  if (!root || !status || !action || !compare || !extras) return;
+  const special = document.getElementById('catalogo-especial');
+  if (!root || !status || !action || !compare || !extras || !special) return;
 
   const URL = '/api/v1/catalogo-comercial';
   const NONE = 'Todavía no hay planes publicados. Cuéntanos cómo es tu hermandad y te informamos sin compromiso.';
@@ -183,6 +184,7 @@
     if (both) root.before(chooser(cards));
     root.removeAttribute('aria-busy');
     status.hidden = action.hidden = true;
+    special.hidden = false;
     status.textContent = '';
     if (data.grupos.some(group => group.funciones.length)) {
       compare.querySelector('[data-tabla]').replaceChildren(table(data));

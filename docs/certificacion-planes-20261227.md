@@ -5,7 +5,7 @@ En local, con un catálogo ficticio y la misma política de seguridad que `deplo
 | Prueba | Resultado |
 |---|---|
 | `tests/check_site.py` | PASS |
-| `tests/planes_browser.py` (Chromium) | 65 PASS: planes, selector, destacado, comparativa, plan elegido, vacío, 22 respuestas malas, sin JavaScript, foco y siete tamaños |
+| `tests/planes_browser.py` (Chromium) | 66 PASS: planes, selector, destacado, comparativa, plan elegido, vacío, 22 respuestas malas, sin JavaScript, foco y siete tamaños |
 | `tests/responsive_all.py`, 27 páginas en siete tamaños | 189 PASS |
 | Ejemplo de nginx del catálogo, con nginx real y un Panel simulado | PASS: clave y dirección propias, una sola copia por minuto, sin parámetros, solo lectura y límite de visitas |
 
