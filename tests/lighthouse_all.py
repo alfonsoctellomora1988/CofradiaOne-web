@@ -12,11 +12,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default="http://localhost:8000")
     parser.add_argument("--device", choices=["mobile", "desktop", "both"], default="mobile")
+    parser.add_argument("--pages", nargs="+", help="solo estas páginas")
     parser.add_argument("--output", type=pathlib.Path, default=pathlib.Path.home() / "Downloads" / ("CofradiaOne-Lighthouse-" + datetime.datetime.now().strftime("%Y%m%d-%H%M%S")))
     args = parser.parse_args()
     if not shutil.which("npx"):
         sys.exit("STOP: Node.js/npm (npx) is required.")
-    pages = ["index.html", "solucion.html", "funcionalidades.html", "nosotros.html", "recursos.html", "contacto.html"]
+    pages = ["index.html", "solucion.html", "funcionalidades.html", "nosotros.html", "recursos.html", "contacto.html", "planes.html"]
+    pages = args.pages or pages
     devices = ["mobile", "desktop"] if args.device == "both" else [args.device]
     args.output.mkdir(parents=True, exist_ok=True)
     categories = ["performance", "accessibility", "best-practices", "seo"]

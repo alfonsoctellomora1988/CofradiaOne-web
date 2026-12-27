@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""La página de Planes y el plan elegido en Contacto, en un navegador de verdad y con respuestas buenas y malas."""
+import copy, json, sys, threading
+from playwright.sync_api import sync_playwright
+import servidor_prueba
+
+GOOD = json.loads(servidor_prueba.CATALOG)
+SIZES = [(375, 667), (390, 844), (412, 915), (768, 1024), (1024, 768), (1366, 768), (1920, 1080)]
+done = 0
+
+
+def check(ok, label):
+    global done
+    if not ok:
+        raise SystemExit('FAIL ' + label)
+    done += 1
+    print('PASS', label)
+
+
+def variant(change):
+    data = copy.deepcopy(GOOD)
+    change(data)
+    return data
+
+
+def main():
+    server = servidor_prueba.serve()
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{server.server_port}'
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        context = browser.new_context(viewport={'width': 1366, 'height': 900}, reduced_motion='reduce')
+        problems = []
+
+        def open_page(path='planes.html', answer=None, status=200, kind='application/json', ready='#catalogo-planes:not([aria-busy])', where=None):
+            page = (where or context).new_page()
+            page.on('pageerror', lambda e: problems.append(str(e)))
+            page.on('dialog', lambda d: (problems.append('diálogo'), d.dismiss()))
+            if answer == 'corte':
+                page.route('**/api/v1/catalogo-comercial', lambda r: r.abort())
+            elif answer is not None or status != 200:
+                body = answer if isinstance(answer, str) else json.dumps(answer or {'error': 'x'})
+                page.route('**/api/v1/catalogo-comercial', lambda r: r.fulfill(status=status, content_type=kind, body=body))
+            page.goto(url + '/' + path, wait_until='networkidle')
+            page.wait_for_selector(ready, state='attached')
+            return page
+
+        # --- Publicado ---
+        page = open_page()
+        cards = page.locator('.plan-card')
+        check(cards.count() == 3 and page.locator('.plan-card h3').all_inner_texts() == ['Base', 'Pro', 'Integral'], 'los planes publicados, en su orden')
+        check(page.locator('.is-featured.plan-card h3').all_inner_texts() == ['Pro'] and page.locator('.is-featured.plan-card').evaluate('e => getComputedStyle(e).borderTopColor') == 'rgb(185, 134, 25)', 'el destacado, en dorado corporativo')
+        tops = lambda selector: {round(b) for b in page.locator(selector).evaluate_all('l => l.map(e => e.getBoundingClientRect().top)')}
+        check(len(tops('.plan-price')) == 1 and len(tops('.plan-action .btn')) == 1, 'precios y botones a la misma altura')
+        check(not page.locator('#catalogo-estado').is_visible() and not page.locator('#catalogo-consulta').is_visible(), 'sin avisos sobrantes')
+        check(page.locator('#links a[aria-current=page]').inner_text() == 'Planes' and page.locator('h1').inner_text() == 'Planes' and page.locator('.page-subtitle').inner_text() == 'Una solución para cada hermandad.', 'cabecera y menú')
+        body = page.locator('main').inner_text().lower()
+        check(not any(word in body for word in ('más vendido', 'más popular', 'ahorra', 'descuento')), 'sin reclamos inventados')
+
+        # --- Mensual y anual ---
+        prices = lambda: [t.replace('\xa0', ' ') for t in page.locator('.plan-price').all_inner_texts()]
+        check(prices()[0].startswith('1,11 €') and 'al mes' in prices()[0], 'precio mensual con su periodicidad')
+        page.locator('.plan-period input').first.focus()
+        page.keyboard.press('ArrowRight')
+        check(prices()[0].startswith('11,11 €') and 'al año' in prices()[0] and 'modalidad=anual' in page.locator('.plan-action .btn').first.get_attribute('href'), 'cambia a anual con el teclado, precio y botón')
+        one = variant(lambda d: d['planes'][0]['precios'].pop())
+        other = open_page(answer=one)
+        check(other.locator('.plan-period').count() == 0 and other.locator('.plan-price').count() == 3 and 'o 22,22' in other.locator('.is-featured .plan-price-box').inner_text().replace('\xa0', ' '), 'si no todos tienen las dos, no hay selector')
+        none = open_page(answer=variant(lambda d: [p.update(precios=[], impuestos='') for p in d['planes']]))
+        check(none.locator('.plan-price').count() == 0 and none.locator('.plan-price-none').count() == 3 and '€' not in none.locator('#planes').inner_text(), 'sin precio publicado no se inventa ninguno')
+
+        # --- Comparativa ---
+        table = page.get_by_role('table', name='Funciones incluidas en cada plan')
+        check(table.count() == 1 and table.get_by_role('columnheader').all_inner_texts() == ['Función', 'Base', 'Pro', 'Integral'], 'comparativa con sus columnas')
+        row = table.get_by_role('row').filter(has_text='Cuotas por ejercicio')
+        check([c.strip() for c in row.locator('.visually-hidden').all_text_contents()] == ['No incluida', 'Incluida', 'Incluida'], 'cada función dice en qué plan está, también al lector de pantalla')
+        links = table.locator('a').evaluate_all('l => l.map(a => a.getAttribute("href"))')
+        check(len(links) == 4 and all((servidor_prueba.ROOT / link).is_file() for link in links), 'enlaza con las funciones que tienen página')
+        check(page.locator('.plan-services li').count() == 1, 'servicios adicionales')
+
+        # --- Contacto ---
+        page.locator('.plan-action .btn').nth(1).click()
+        page.wait_for_selector('#plan-elegido', state='visible')
+        chosen = lambda p: p.evaluate('() => { const f = document.querySelector("#demo-form").elements; return [f.motivo.value, f.plan.value, f.modalidad.value]; }')
+        check('contacto.html' in page.url and chosen(page) == ['contratacion', 'pro', 'anual'], 'el botón lleva a Contacto con el plan y la forma de pago')
+        check(page.locator('#demo-form fieldset').evaluate('e => e.disabled') and page.locator('#demo-form button[type=submit]').is_disabled(), 'y el formulario sigue cerrado')
+        page.evaluate('() => { document.querySelector("#demo-form fieldset").disabled = false; }')
+        page.locator('[name=plan]').select_option('')
+        check(chosen(page)[1:] == ['', ''], 'se puede quitar')
+        page.locator('[name=plan]').select_option('integral')
+        check(page.locator('[name=modalidad] option').all_text_contents() == ['Sin decidir', 'Mensual', 'Anual'], 'y cambiar')
+        for query, expected in (('?plan=inventado&modalidad=anual&motivo=otro', ['', '', '']), ('?plan=pro&modalidad=semanal', ['', 'pro', '']), ('?plan=%3Cscript%3E', ['', '', ''])):
+            p = open_page('contacto.html' + query, ready='#plan-elegido:not([hidden])')
+            check(chosen(p) == expected, 'dirección manipulada: ' + query)
+            p.close()
+        p = open_page('contacto.html?plan=pro', status=503, ready='#plan-elegido[hidden]')
+        check(p.locator('#demo-form').is_visible(), 'sin catálogo, Contacto funciona sin preguntar el plan')
+
+        # --- Vacío, caído y respuestas malas ---
+        empty = open_page(answer={'version': 2, 'vigente_desde': None, 'planes': [], 'grupos': [], 'servicios': []})
+        check('Todavía no hay planes' in empty.locator('#catalogo-estado').inner_text() and empty.locator('#catalogo-consulta').is_visible() and not empty.locator('#comparativa').is_visible(), 'sin planes publicados lo dice y ofrece consultar')
+        plan = lambda change: variant(lambda d: change(d['planes'][0]))
+        bad = {
+            'caída': ('corte', 200, 'application/json'), 'error 503': (None, 503, 'application/json'), 'límite 429': (None, 429, 'application/json'), 'página de error': ('<h1>x</h1>', 200, 'text/html'), 'JSON roto': ('{', 200, 'application/json'),
+            'nulo': ('null', 200, 'application/json'), 'versión anterior': (variant(lambda d: d.update(version=1)), 200, 'application/json'), 'versión futura': (variant(lambda d: d.update(version=3)), 200, 'application/json'),
+            'precio negativo': (plan(lambda p: p['precios'][0].update(centimos=-1)), 200, 'application/json'), 'precio cero': (plan(lambda p: p['precios'][0].update(centimos=0)), 200, 'application/json'),
+            'precio con decimales': (plan(lambda p: p['precios'][0].update(centimos=1.5)), 200, 'application/json'), 'precio en texto': (plan(lambda p: p['precios'][0].update(centimos='111')), 200, 'application/json'),
+            'otra moneda': (plan(lambda p: p.update(moneda='USD')), 200, 'application/json'), 'otra periodicidad': (plan(lambda p: p['precios'][0].update(periodicidad='día')), 200, 'application/json'),
+            'precio sin impuestos': (plan(lambda p: p.update(impuestos='')), 200, 'application/json'), 'sin nombre': (plan(lambda p: p.update(nombre=' ')), 200, 'application/json'), 'código repetido': (plan(lambda p: p.update(codigo='pro')), 200, 'application/json'),
+            'dos destacados': (plan(lambda p: p.update(destacado=True)), 200, 'application/json'), 'enlace ajeno': (variant(lambda d: d['grupos'][0]['funciones'][0].update(enlace='https://evil.invalid/')), 200, 'application/json'),
+            'enlace con programa': (variant(lambda d: d['grupos'][0]['funciones'][0].update(enlace='javascript:alert(1)')), 200, 'application/json'), 'función de un plan que no está': (variant(lambda d: d['grupos'][0]['funciones'][0].update(planes=['otro'])), 200, 'application/json'),
+            'demasiado grande': (json.dumps(GOOD) + ' ' * 200001, 200, 'application/json'),
+        }
+        for label, (answer, status, kind) in bad.items():
+            p = open_page(answer=answer, status=status, kind=kind)
+            ok = p.locator('.plan-card').count() == 0 and 'no podemos mostrarte los planes' in p.locator('#catalogo-estado').inner_text() and p.locator('#catalogo-consulta').is_visible() and '€' not in p.locator('main').inner_text() and not p.locator('#comparativa').is_visible()
+            check(ok, 'no enseña nada dudoso: ' + label)
+            p.close()
+        evil = open_page(answer=plan(lambda p: p.update(nombre='<img src=x onerror=alert(1)>', resumen='<script>alert(1)</script>')))
+        check(evil.locator('.plan-card img, .plan-card script').count() == 0 and '<img src=x' in evil.locator('.plan-card h3').first.inner_text(), 'el texto recibido entra como texto')
+
+        # --- Sin JavaScript ---
+        plain = browser.new_context(java_script_enabled=False)
+        p = plain.new_page()
+        p.goto(url + '/planes.html')
+        check(p.locator('#catalogo-consulta').is_visible() and 'hace falta JavaScript' in p.locator('noscript').inner_text(), 'sin JavaScript se puede consultar')
+
+        # --- Teclado, tamaños y estabilidad ---
+        page = open_page()
+        for selector in ('.plan-action .btn', '.plan-more summary', '.compare-table a'):
+            page.locator(selector).first.focus()
+            page.keyboard.press('Tab'), page.keyboard.press('Shift+Tab')
+            style = page.evaluate('() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, parseFloat(s.outlineWidth)]; }')
+            check(style[0] != 'none' and style[1] >= 2, 'foco visible: ' + selector)
+        for width, height in SIZES:
+            where = browser.new_context(viewport={'width': width, 'height': height}, reduced_motion='reduce', is_mobile=width < 600, has_touch=width < 1100)
+            p = where.new_page()
+            p.add_init_script('window.shift = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.shift += e.value; })).observe({type: "layout-shift", buffered: true});')
+            p.goto(url + '/planes.html', wait_until='networkidle')
+            small = p.locator('.plan-action .btn, .plan-period label, .plan-more summary').evaluate_all('l => l.filter(e => e.getBoundingClientRect().height < 24).length')
+            overflow = p.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+            shift = p.evaluate('window.shift')
+            stuck = p.evaluate("""() => { const t = document.querySelector('.compare-table'); const row = t.querySelectorAll('tbody tr')[7]; row.scrollIntoView({block: 'center', behavior: 'instant'});
+                const h = t.querySelector('thead th:last-child').getBoundingClientRect(), bar = document.querySelector('header').getBoundingClientRect(); return h.top >= bar.bottom - 4 && h.top <= bar.bottom + 4; }""")
+            fits = p.locator('.compare-table').evaluate('t => t.getBoundingClientRect().right <= innerWidth + 1')
+            check(overflow <= 0 and fits and small == 0 and shift < 0.1, f'{width}x{height}: sin desbordar, cómodo de pulsar y estable (salto {shift:.3f})')
+            check(stuck, f'{width}x{height}: los nombres de los planes acompañan a la comparativa')
+            where.close()
+        check(problems == [], 'sin errores en la página' + ('' if not problems else ': ' + problems[0]))
+        browser.close()
+    server.shutdown()
+    print('PASS planes en el navegador:', done)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

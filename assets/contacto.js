@@ -102,7 +102,8 @@
   };
 
   const submit = async () => {
-    const values = Object.fromEntries([...new FormData(form)].filter(([name]) => !name.startsWith('cf-') && name !== 'privacidad'));
+    const values = Object.fromEntries([...new FormData(form)].filter(([name, value]) => !name.startsWith('cf-') && name !== 'privacidad'
+      && (value !== '' || !['plan', 'modalidad'].includes(name))));
     const body = {...values, privacidad: form.elements.privacidad.checked, privacidad_version: config.privacidad.version};
     // Un reintento de lo mismo lleva la misma clave; si se cambia algo, es otro envío.
     const content = JSON.stringify(body);
@@ -122,6 +123,35 @@
     say(TEXT[answer.error] || TEXT.otro, true);
     mark(answer.campos);
   };
+
+  /* El plan llega en la dirección desde la página de Planes. Se elige entre los publicados y se puede cambiar o quitar:
+     si el catálogo no responde, el formulario funciona igual sin preguntarlo. El Panel lo vuelve a comprobar. */
+  const plans = async () => {
+    const box = form.querySelector('#plan-elegido');
+    const {plan, modalidad} = form.elements;
+    const wanted = new URLSearchParams(location.search);
+    const reason = [...form.elements.motivo.options].find(option => option.value && option.value === wanted.get('motivo'));
+    if (reason) reason.defaultSelected = reason.selected = true;
+    if (!box || !plan || !modalidad) return;
+    const response = await fetch('/api/v1/catalogo-comercial', {credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(8000)});
+    const data = response.ok ? await response.json() : null;
+    const offered = data?.version === 2 && Array.isArray(data.planes) ? data.planes.filter(item => /^[a-z][a-z0-9-]{0,39}$/.test(item?.codigo) && typeof item.nombre === 'string' && Array.isArray(item.precios)) : [];
+    if (!offered.length) return;
+    // Al recargar o volver a esta página el navegador no debe rescatar otra elección: manda la dirección.
+    plan.autocomplete = modalidad.autocomplete = 'off';
+    plan.append(...offered.map(item => new Option(item.nombre, item.codigo, item.codigo === wanted.get('plan'), item.codigo === wanted.get('plan'))));
+    const periods = chosen => {
+      const prices = offered.find(item => item.codigo === plan.value)?.precios ?? [];
+      const options = [['mensual', 'Mensual', 'mes'], ['anual', 'Anual', 'año']].filter(([, , period]) => prices.some(price => price?.periodicidad === period));
+      modalidad.replaceChildren(new Option('Sin decidir', ''), ...options.map(([value, label]) => new Option(label, value, value === chosen, value === chosen)));
+      modalidad.closest('label').hidden = options.length === 0;
+    };
+    plan.addEventListener('change', () => periods(modalidad.value));
+    form.addEventListener('reset', () => setTimeout(() => periods(wanted.get('modalidad'))));
+    periods(wanted.get('modalidad'));
+    box.hidden = false;
+  };
+  plans().catch(() => {});
 
   form.addEventListener('submit', async event => {
     event.preventDefault();

@@ -143,6 +143,15 @@ if 'challenges.cloudflare.com' in contact:
 script = (ROOT / 'assets/contacto.js').read_text()
 if re.search(r'innerHTML|insertAdjacentHTML|localStorage|sessionStorage|document\.cookie|[a-f0-9]{32}', script) or 'answer?.abierto !== true' not in script:
     errors.append('Contact script must fail closed, keep nothing and carry no keys')
+# Planes: la página no lleva planes ni precios propios, y no escribe HTML recibido.
+plans = (ROOT / 'planes.html').read_text()
+if '€' in plans or plans.count('id="catalogo-planes"') != 1 or 'id="catalogo-consulta"' not in plans or re.search(r'id="comparativa"[^>]* hidden', plans) is None or 'catalogo-borrador' in plans:
+    errors.append('Plans page must carry no plans, no prices and no draft of its own')
+catalog = (ROOT / 'assets/catalogo.js').read_text()
+if re.search(r'innerHTML|insertAdjacentHTML|localStorage|sessionStorage|document\.cookie', catalog) or 'data?.version !== 2' not in catalog:
+    errors.append('Catalog script must render text only and check the contract version')
+if not re.search(r'<div class="form-grid" id="plan-elegido" hidden>', form.group() if form else ''):
+    errors.append('Chosen plan must stay hidden until the catalog answers')
 for error in errors:
     print('FAIL:', error)
 if not errors:

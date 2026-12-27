@@ -707,3 +707,4 @@ header .menu[aria-expanded="true"]::after{content:"";position:absolute;left:11px
 .corporate-footer .footer-contact p,.corporate-footer .footer-intro{font-size:13px}
 .corporate-footer .footer-contact .footer-demo{padding:8px 10px}
 .corporate-footer .footer-bottom{margin-top:18px;padding-top:14px}}
+.contacto-page .contact-form [hidden]{display:none}

@@ -1,0 +1,191 @@
+{
+ "version": 2,
+ "vigente_desde": "2026-12-27",
+ "planes": [
+  {
+   "codigo": "base",
+   "nombre": "Base",
+   "destacado": false,
+   "disponible": true,
+   "lema": "Texto comercial de prueba",
+   "resumen": "Descripción breve ficticia del primer plan.",
+   "descripcion": "Descripción ampliada ficticia.\nCon un segundo párrafo.",
+   "condiciones": "Condiciones ficticias.",
+   "precios": [
+    {
+     "periodicidad": "mes",
+     "centimos": 111
+    },
+    {
+     "periodicidad": "año",
+     "centimos": 1111
+    }
+   ],
+   "moneda": "EUR",
+   "impuestos": "Impuestos de prueba",
+   "limites": [
+    {
+     "nombre": "Límite de prueba",
+     "valor": "hasta 100"
+    }
+   ],
+   "valido_hasta": null,
+   "incluye": null,
+   "principales": [
+    "Fichas de hermanos",
+    "Familias",
+    "Importación del censo"
+   ]
+  },
+  {
+   "codigo": "pro",
+   "nombre": "Pro",
+   "destacado": true,
+   "disponible": true,
+   "lema": "Texto comercial de prueba",
+   "resumen": "Descripción breve ficticia del segundo plan, algo más larga que las otras para comprobar que los precios siguen alineados.",
+   "descripcion": "",
+   "condiciones": "",
+   "precios": [
+    {
+     "periodicidad": "mes",
+     "centimos": 222
+    },
+    {
+     "periodicidad": "año",
+     "centimos": 2222
+    }
+   ],
+   "moneda": "EUR",
+   "impuestos": "Impuestos de prueba",
+   "limites": [],
+   "valido_hasta": null,
+   "incluye": "base",
+   "principales": [
+    "Cuotas por ejercicio",
+    "Recibos",
+    "Domiciliaciones SEPA"
+   ]
+  },
+  {
+   "codigo": "integral",
+   "nombre": "Integral",
+   "destacado": false,
+   "disponible": true,
+   "lema": "",
+   "resumen": "Descripción breve ficticia del tercer plan.",
+   "descripcion": "",
+   "condiciones": "",
+   "precios": [
+    {
+     "periodicidad": "mes",
+     "centimos": 333
+    },
+    {
+     "periodicidad": "año",
+     "centimos": 3333
+    }
+   ],
+   "moneda": "EUR",
+   "impuestos": "Impuestos de prueba",
+   "limites": [],
+   "valido_hasta": null,
+   "incluye": "pro",
+   "principales": [
+    "Proyectos",
+    "Patrimonio",
+    "Compras y proveedores",
+    "Venta de artículos"
+   ]
+  }
+ ],
+ "grupos": [
+  {
+   "nombre": "Hermanos y familias",
+   "funciones": [
+    {
+     "nombre": "Fichas de hermanos",
+     "descripcion": "Los datos de cada hermano, reunidos en su ficha.",
+     "enlace": "funcionalidad-hermanos.html",
+     "planes": [
+      "base",
+      "pro",
+      "integral"
+     ]
+    },
+    {
+     "nombre": "Familias",
+     "descripcion": "Reúne a los hermanos de una misma familia.",
+     "enlace": "funcionalidad-familias.html",
+     "planes": [
+      "base",
+      "pro",
+      "integral"
+     ]
+    },
+    {
+     "nombre": "Importación del censo",
+     "descripcion": "",
+     "enlace": null,
+     "planes": [
+      "base",
+      "pro",
+      "integral"
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Cuotas y tesorería",
+   "funciones": [
+    {
+     "nombre": "Cuotas por ejercicio",
+     "descripcion": "Emite las cuotas y sigue su cobro.",
+     "enlace": "funcionalidad-cuotas.html",
+     "planes": [
+      "pro",
+      "integral"
+     ]
+    },
+    {
+     "nombre": "Recibos",
+     "descripcion": "",
+     "enlace": null,
+     "planes": [
+      "pro",
+      "integral"
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Proyectos y patrimonio",
+   "funciones": [
+    {
+     "nombre": "Proyectos",
+     "descripcion": "Una explicación ficticia.",
+     "enlace": "funcionalidad-proyectos.html",
+     "planes": [
+      "integral"
+     ]
+    }
+   ]
+  }
+ ],
+ "servicios": [
+  {
+   "nombre": "Servicio adicional de prueba",
+   "precios": [
+    {
+     "periodicidad": "unico",
+     "centimos": 4444
+    }
+   ],
+   "moneda": "EUR",
+   "planes": [
+    "pro",
+    "integral"
+   ]
+  }
+ ]
+}

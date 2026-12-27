@@ -15,7 +15,7 @@ Contrato completo de la API: `redesign/docs/API_SOLICITUDES_COMERCIALES.md` del 
 
 ## Datos que se piden
 
-Motivo, nombre, hermandad y correo son obligatorios; localidad, teléfono, número aproximado de hermanos y mensaje, opcionales. No se piden censos ni datos de hermanos. La casilla confirma que se ha leído la información de privacidad; no es un consentimiento para enviar publicidad.
+Motivo, nombre, hermandad y correo son obligatorios; localidad, teléfono, número aproximado de hermanos y mensaje, opcionales. Si se llega desde Planes, también el plan y la forma de pago, que se pueden cambiar o quitar; solo se ofrecen los publicados. No se piden censos ni datos de hermanos. La casilla confirma que se ha leído la información de privacidad; no es un consentimiento para enviar publicidad.
 
 ## Pruebas
 

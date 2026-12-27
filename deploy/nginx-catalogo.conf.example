@@ -1,0 +1,36 @@
+# Catálogo de planes en la misma dirección que la web. EJEMPLO, no instalar sin autorización.
+# Con esto puesto la página sigue sin planes hasta que se publiquen en el Panel (Gestión comercial → Planes).
+#
+# La clave es la misma del formulario y vive en el archivo privado de deploy/nginx-contacto.conf.example.
+
+# En el bloque «http»:
+proxy_cache_path /var/cache/nginx/cofradiaone-catalogo levels=1 keys_zone=catalogo:1m max_size=5m inactive=10m;
+limit_req_zone $binary_remote_addr zone=catalogo_visitas:1m rate=2r/s;
+
+# En el bloque «server» de la web:
+location = /api/v1/catalogo-comercial {
+    limit_except GET { deny all; }
+    limit_req zone=catalogo_visitas burst=10 nodelay;
+    limit_req_status 429;
+    # Sin lo que venga detrás de «?»: no puede servir para saltarse la copia ni llegar al Panel.
+    set $args "";
+    proxy_pass https://panel.interno.example/api/catalogo-comercial.php;
+    proxy_ssl_server_name on;
+    proxy_ssl_verify on;
+    proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+    proxy_connect_timeout 3s;
+    proxy_read_timeout 6s;
+    proxy_method GET;
+    proxy_pass_request_headers off;
+    proxy_set_header Host panel.interno.example;
+    proxy_set_header X-Cofradiaone-Client $remote_addr;
+    include /etc/cofradiaone/web/contacto-clave.conf;
+    # Un minuto, y nunca una copia vieja si el Panel falla: un plan retirado no puede seguir a la vista.
+    proxy_cache catalogo;
+    proxy_cache_key catalogo-comercial;
+    proxy_cache_valid 200 60s;
+    proxy_cache_lock on;
+    proxy_cache_use_stale off;
+    proxy_hide_header Set-Cookie;
+    proxy_hide_header X-Powered-By;
+}
