@@ -3,8 +3,30 @@
  "vigente_desde": "2026-12-27",
  "planes": [
   {
+   "codigo": "gratis",
+   "nombre": "Gratis",
+   "destacado": false,
+   "disponible": true,
+   "lema": "Texto comercial de prueba",
+   "resumen": "Descripción breve ficticia del plan gratuito.",
+   "descripcion": "",
+   "condiciones": "Condiciones ficticias.",
+   "precios": [],
+   "moneda": "EUR",
+   "impuestos": "",
+   "limites": [],
+   "valido_hasta": null,
+   "incluye": null,
+   "principales": [
+    "Hasta 100 hermanos",
+    "Hermanos y familias"
+   ],
+   "gratis_hasta": 100,
+   "titulo_lista": "El plan Esencial, en pequeño:"
+  },
+  {
    "codigo": "base",
-   "nombre": "Base",
+   "nombre": "Esencial",
    "destacado": false,
    "disponible": true,
    "lema": "Texto comercial de prueba",
@@ -35,11 +57,13 @@
     "Fichas de hermanos",
     "Familias",
     "Importación del censo"
-   ]
+   ],
+   "gratis_hasta": null,
+   "titulo_lista": "Hermanos sin límite, con:"
   },
   {
    "codigo": "pro",
-   "nombre": "Pro",
+   "nombre": "Plus",
    "destacado": true,
    "disponible": true,
    "lema": "Texto comercial de prueba",
@@ -65,7 +89,9 @@
     "Cuotas por ejercicio",
     "Recibos",
     "Domiciliaciones SEPA"
-   ]
+   ],
+   "gratis_hasta": null,
+   "titulo_lista": ""
   },
   {
    "codigo": "integral",
@@ -96,7 +122,9 @@
     "Patrimonio",
     "Compras y proveedores",
     "Venta de artículos"
-   ]
+   ],
+   "gratis_hasta": null,
+   "titulo_lista": ""
   }
  ],
  "grupos": [
@@ -108,6 +136,7 @@
      "descripcion": "Los datos de cada hermano, reunidos en su ficha.",
      "enlace": "funcionalidad-hermanos.html",
      "planes": [
+      "gratis",
       "base",
       "pro",
       "integral"
@@ -118,6 +147,7 @@
      "descripcion": "Reúne a los hermanos de una misma familia.",
      "enlace": "funcionalidad-familias.html",
      "planes": [
+      "gratis",
       "base",
       "pro",
       "integral"
@@ -128,6 +158,7 @@
      "descripcion": "",
      "enlace": null,
      "planes": [
+      "gratis",
       "base",
       "pro",
       "integral"

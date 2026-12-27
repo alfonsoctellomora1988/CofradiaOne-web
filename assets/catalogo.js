@@ -25,6 +25,7 @@
   const plan = p => p && code(p.codigo) && text(p.nombre, 60, false) && typeof p.destacado === 'boolean' && typeof p.disponible === 'boolean'
     && text(p.lema, 200) && text(p.resumen, 400) && text(p.descripcion, 4000) && text(p.condiciones, 4000) && p.moneda === 'EUR'
     && prices(p.precios, ['mes', 'año']) && text(p.impuestos, 120, p.precios.length === 0)
+    && (p.gratis_hasta === null || Number.isSafeInteger(p.gratis_hasta) && p.gratis_hasta > 0 && p.precios.length === 0) && text(p.titulo_lista, 120)
     && list(p.limites, 20, limit => limit && text(limit.nombre, 80, false) && text(limit.valor, 120, false))
     && (p.valido_hasta === null || day(p.valido_hasta)) && (p.incluye === null || code(p.incluye)) && list(p.principales, 60, name => text(name, 120, false));
   const valid = data => {
@@ -47,11 +48,16 @@
     return element;
   };
   const money = cents => new Intl.NumberFormat('es-ES', {style: 'currency', currency: 'EUR'}).format(cents / 100);
+  const upTo = p => 'Hasta ' + new Intl.NumberFormat('es-ES').format(p.gratis_hasta) + ' hermanos';
   const paragraphs = value => value.split(/\n+/).filter(line => line.trim()).map(line => make('div', 'plan-text', line));
   const link = (href, className, ...children) => Object.assign(make('a', className, ...children), {href});
 
   const price = (p, period) => {
     const box = make('div', 'plan-price-box');
+    if (p.gratis_hasta) {
+      box.append(make('div', 'plan-price', 'Sin coste'), make('div', 'plan-note', upTo(p)));
+      return box;
+    }
     const shown = p.precios.find(item => item.periodicidad === period) ?? p.precios[0];
     if (!shown) {
       box.append(make('div', 'plan-price-none', 'Te informamos del precio'));
@@ -67,7 +73,7 @@
   const request = (p, period) => {
     const query = new URLSearchParams({plan: p.codigo, motivo: 'contratacion'});
     const chosen = period ?? (p.precios.length === 1 ? p.precios[0].periodicidad : null);
-    if (chosen) query.set('modalidad', {'mes': 'mensual', 'año': 'anual'}[chosen]);
+    if (p.precios.some(item => item.periodicidad === chosen)) query.set('modalidad', {'mes': 'mensual', 'año': 'anual'}[chosen]);
     return 'contacto.html?' + query + '#contacto';
   };
 
@@ -87,7 +93,8 @@
     else if (p.valido_hasta) ask.append(make('div', 'plan-note', 'Se ofrece hasta el ' + p.valido_hasta.split('-').reverse().join('/')));
 
     const features = make('div', 'plan-features');
-    if (p.incluye) features.append(make('div', 'plan-base', p.principales.length ? 'Todo lo del plan ' + names[p.incluye] + ', y además:' : 'Todo lo del plan ' + names[p.incluye]));
+    if (p.titulo_lista) features.append(make('div', 'plan-base', p.titulo_lista));
+    else if (p.incluye) features.append(make('div', 'plan-base', p.principales.length ? 'Todo lo del plan ' + names[p.incluye] + ', y además:' : 'Todo lo del plan ' + names[p.incluye]));
     if (p.principales.length) features.append(make('ul', '', ...p.principales.map(name => make('li', '', name))));
 
     const more = make('div', 'plan-more');
@@ -121,19 +128,33 @@
     element.setAttribute('role', role);
     return element;
   };
+  /* El plan gratuito tiene las funciones de otro: comparten columna, con los dos nombres, y así cabe en el móvil. */
+  const columns = data => {
+    const functions = p => JSON.stringify(data.grupos.flatMap(group => group.funciones.map(item => item.planes.includes(p.codigo))));
+    const free = data.planes.filter(p => p.gratis_hasta);
+    const paid = data.planes.filter(p => !p.gratis_hasta).map(p => ({...p, with: free.filter(f => functions(f) === functions(p))}));
+    const shared = new Set();
+    paid.forEach(p => {
+      p.with = p.with.filter(f => !shared.has(f.codigo));
+      p.with.forEach(f => shared.add(f.codigo));
+      p.nombre = [...p.with.map(f => f.nombre), p.nombre].join(' y ');
+    });
+    return [...free.filter(f => !shared.has(f.codigo)), ...paid];
+  };
   /* Los papeles van escritos porque en el móvil las filas cambian de forma y algunos navegadores dejarían de leerla como tabla. */
   const table = data => {
-    const head = cell('tr', 'row', '', cell('th', 'columnheader', '', 'Función'), ...data.planes.map(p => cell('th', 'columnheader', p.destacado ? 'is-featured' : '', p.nombre)));
+    const plans = columns(data);
+    const head = cell('tr', 'row', '', cell('th', 'columnheader', '', 'Función'), ...plans.map(p => cell('th', 'columnheader', p.destacado ? 'is-featured' : '', p.nombre)));
     head.querySelectorAll('th').forEach(th => { th.scope = 'col'; });
     const bodies = data.grupos.filter(group => group.funciones.length).map(group => {
       const label = cell('th', 'rowheader', '', group.nombre);
       label.scope = 'rowgroup';
-      label.colSpan = data.planes.length + 1;
+      label.colSpan = plans.length + 1;
       return cell('tbody', 'rowgroup', '', cell('tr', 'row', 'compare-group', label), ...group.funciones.map(item => {
         const name = cell('th', 'rowheader', '', item.enlace ? link(item.enlace, '', item.nombre) : item.nombre);
         name.scope = 'row';
         if (item.descripcion) name.append(make('small', '', item.descripcion));
-        return cell('tr', 'row', '', name, ...data.planes.map(p => {
+        return cell('tr', 'row', '', name, ...plans.map(p => {
           const included = item.planes.includes(p.codigo);
           const mark = make('span', '', included ? '✓' : '—');
           mark.setAttribute('aria-hidden', 'true');
@@ -142,7 +163,7 @@
       }));
     });
     const element = cell('table', 'table', 'compare-table', make('caption', 'visually-hidden', 'Funciones incluidas en cada plan'), cell('thead', 'rowgroup', '', head), ...bodies);
-    element.dataset.plans = data.planes.length;
+    element.dataset.plans = plans.length;
     return element;
   };
 
