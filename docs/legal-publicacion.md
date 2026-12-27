@@ -1,6 +1,6 @@
 # Expediente legal de la web corporativa
 
-**Textos aprobados por el titular el 27/12/2026**, para salir con el formulario cerrado. Ese mismo día decidió salir con el **formulario abierto**: los cambios que eso exige en Privacidad y Cookies, y el párrafo del plan Gratis en el aviso legal, están en `legal.html`, **pendientes de su visto bueno**. Sin publicar y sin revisión de un profesional.
+**Textos aprobados por el titular el 27/12/2026**, para salir con el formulario cerrado. Ese mismo día decidió salir con el **formulario abierto**: los cambios que eso exige en Privacidad y Cookies, y el párrafo del plan Gratis en el aviso legal, están en `legal.html`, **aprobados también por el titular el 27/12/2026**. Aprobar los textos no autoriza a publicar. Sin publicar y sin revisión de un profesional.
 
 Antes de publicar hay que rellenar los huecos marcados (`class="pendiente"`): nombre, NIF y dirección del titular, fecha y plazo de las copias, y confirmar la ubicación del servidor, las copias en Backblaze y las transferencias. **Se rellenan en la copia que se instala, no en este repositorio, que es público.** `python3 tests/check_site.py --release` falla mientras quede alguno.
 
