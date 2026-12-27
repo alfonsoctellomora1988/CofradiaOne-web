@@ -739,3 +739,6 @@ header .menu[aria-expanded="true"]::after{content:"";position:absolute;left:11px
 .corporate-footer .footer-contact p,.corporate-footer .footer-intro{font-size:13px}
 .corporate-footer .footer-contact .footer-demo{padding:8px 10px}
 .corporate-footer .footer-bottom{margin-top:18px;padding-top:14px}}
+.module-cta .cta-eyebrow{color:#e5bc70!important}
+.module-cta .cta-lead{max-width:680px!important;margin:0 auto 20px!important;text-align:center!important;color:#fffaf4!important}
+.module-cta .cta-note{margin:14px auto 0!important;text-align:center!important;font-size:.9rem!important;color:#e5bc70!important}

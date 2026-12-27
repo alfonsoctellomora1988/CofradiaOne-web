@@ -157,6 +157,10 @@ if re.search(r'innerHTML|insertAdjacentHTML|localStorage|sessionStorage|document
     errors.append('Catalog script must render text only and check the contract version')
 if not re.search(r'<div class="form-grid" id="plan-elegido" hidden>', form.group() if form else ''):
     errors.append('Chosen plan must stay hidden until the catalog answers')
+# La seguridad del servidor bloquea los estilos escritos dentro de la página: solo valen los de las hojas de estilo.
+for path in sorted(ROOT.glob('*.html')):
+    if re.search(r'<[^>]+\sstyle=|<style', path.read_text()):
+        errors.append('Inline style would be blocked by the server: ' + path.name)
 # Legal: los huecos del titular se rellenan al publicar, nunca en este repositorio, que es público.
 legal = (ROOT / 'legal.html').read_text()
 if args.release and 'class="pendiente"' in legal:
