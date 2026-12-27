@@ -95,10 +95,9 @@
     note.replaceWith(status);
     fields.disabled = false;
     button.disabled = false;
-    // La tarjeta «Escríbenos» deja de decir que está en preparación.
-    for (const small of document.querySelectorAll('.contact-channels small')) {
-      if (small.textContent === 'Formulario en preparación') small.hidden = true;
-    }
+    // Mientras está cerrado, en su lugar se ofrece el correo.
+    document.querySelector('#contacto-formulario')?.removeAttribute('hidden');
+    document.querySelector('#contacto-correo')?.setAttribute('hidden', '');
   };
 
   const submit = async () => {
@@ -147,6 +146,13 @@
       modalidad.closest('label').hidden = options.length === 0;
     };
     plan.addEventListener('change', () => periods(modalidad.value));
+    // Con el formulario cerrado, el plan elegido va en el asunto del correo.
+    const mail = document.querySelector('#enlace-correo');
+    const chosen = offered.find(item => item.codigo === wanted.get('plan'));
+    if (mail && chosen) {
+      const period = {mensual: ', pago mensual', anual: ', pago anual'}[wanted.get('modalidad')] ?? '';
+      mail.href = 'mailto:info@cofradiaone.es?subject=' + encodeURIComponent('Información sobre el plan ' + chosen.nombre + period);
+    }
     form.addEventListener('reset', () => setTimeout(() => periods(wanted.get('modalidad'))));
     periods(wanted.get('modalidad'));
     box.hidden = false;

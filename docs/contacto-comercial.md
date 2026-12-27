@@ -34,4 +34,4 @@ Sin probar: nginx del servidor, el widget real de `cofradiaone.es`, Safari, Fire
 
 ## Antes de abrirlo
 
-Titular y texto de privacidad aprobados, plazo de conservación, destinatario de los avisos, widget de Turnstile para `cofradiaone.es`, claves instaladas y prueba completa en el servidor. Al abrirlo hay que revisar también las frases «en preparación» de la página: el script oculta solo la del formulario.
+Titular y texto de privacidad aprobados, plazo de conservación, destinatario de los avisos, widget de Turnstile para `cofradiaone.es`, claves instaladas y prueba completa en el servidor. Mientras está cerrado, la página ofrece info@cofradiaone.es en su lugar; al abrirlo, el script cambia el correo por el formulario. Hay que revisar también la privacidad de `legal.html`.

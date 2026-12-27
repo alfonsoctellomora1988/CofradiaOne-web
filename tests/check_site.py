@@ -140,6 +140,11 @@ if not form or '<fieldset disabled>' not in form.group() or not re.search(r'<but
     errors.append('Contact form must be disabled in the HTML')
 if 'challenges.cloudflare.com' in contact:
     errors.append('Turnstile must only load when the form is open')
+if '<div id="contacto-formulario" hidden>' not in contact or 'mailto:info@cofradiaone.es' not in contact:
+    errors.append('With the form closed, the contact page must offer the email address')
+for path in sorted(ROOT.glob('*.html')):
+    if re.search(r'Web en preparación|Canal en preparación|WhatsApp', path.read_text()):
+        errors.append('Leftover preparation notice: ' + path.name)
 script = (ROOT / 'assets/contacto.js').read_text()
 if re.search(r'innerHTML|insertAdjacentHTML|localStorage|sessionStorage|document\.cookie|[a-f0-9]{32}', script) or 'answer?.abierto !== true' not in script:
     errors.append('Contact script must fail closed, keep nothing and carry no keys')

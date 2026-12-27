@@ -81,11 +81,12 @@ def main():
 
         # --- Contacto ---
         page.locator('.plan-action .btn').nth(1).click()
-        page.wait_for_selector('#plan-elegido', state='visible')
+        page.wait_for_selector('#plan-elegido:not([hidden])', state='attached')
+        check(not page.locator('#demo-form').is_visible() and '%2C%20pago%20anual' in page.locator('#enlace-correo').get_attribute('href'), 'con el formulario cerrado se ofrece el correo, con el plan en el asunto')
         chosen = lambda p: p.evaluate('() => { const f = document.querySelector("#demo-form").elements; return [f.motivo.value, f.plan.value, f.modalidad.value]; }')
         check('contacto.html' in page.url and chosen(page) == ['contratacion', 'pro', 'anual'], 'el botón lleva a Contacto con el plan y la forma de pago')
         check(page.locator('#demo-form fieldset').evaluate('e => e.disabled') and page.locator('#demo-form button[type=submit]').is_disabled(), 'y el formulario sigue cerrado')
-        page.evaluate('() => { document.querySelector("#demo-form fieldset").disabled = false; }')
+        page.evaluate('() => { document.querySelector("#demo-form fieldset").disabled = false; document.querySelector("#contacto-formulario").hidden = false; }')
         page.locator('[name=plan]').select_option('')
         check(chosen(page)[1:] == ['', ''], 'se puede quitar')
         page.locator('[name=plan]').select_option('integral')
@@ -95,7 +96,7 @@ def main():
             check(chosen(p) == expected, 'dirección manipulada: ' + query)
             p.close()
         p = open_page('contacto.html?plan=pro', status=503, ready='#plan-elegido[hidden]')
-        check(p.locator('#demo-form').is_visible(), 'sin catálogo, Contacto funciona sin preguntar el plan')
+        check(p.locator('#enlace-correo').is_visible() and not p.locator('#demo-form').is_visible(), 'sin catálogo, Contacto funciona sin preguntar el plan')
 
         # --- Vacío, caído y respuestas malas ---
         empty = open_page(answer={'version': 2, 'vigente_desde': None, 'planes': [], 'grupos': [], 'servicios': []})
